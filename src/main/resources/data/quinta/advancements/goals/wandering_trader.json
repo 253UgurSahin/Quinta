@@ -1,0 +1,29 @@
+{
+  "parent": "quinta:goals/fair_trade",
+  "display": {
+    "icon": {
+      "item": "quinta:portable_exchange_table"
+    },
+    "title": {
+      "translate": "advancements.quinta.wandering_trader.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.wandering_trader.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:portable_exchange_table"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

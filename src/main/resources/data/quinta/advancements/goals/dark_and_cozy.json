@@ -1,0 +1,137 @@
+{
+  "parent": "quinta:goals/forbidden_reading",
+  "display": {
+    "icon": {
+      "item": "quinta:skull_candle"
+    },
+    "title": {
+      "translate": "advancements.quinta.dark_and_cozy.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.dark_and_cozy.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "gilded_planks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:gilded_planks"
+            ]
+          }
+        ]
+      }
+    },
+    "gilded_stairs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:gilded_stairs"
+            ]
+          }
+        ]
+      }
+    },
+    "gilded_slab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:gilded_slab"
+            ]
+          }
+        ]
+      }
+    },
+    "parchment_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:parchment_block"
+            ]
+          }
+        ]
+      }
+    },
+    "red_damask": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:red_damask"
+            ]
+          }
+        ]
+      }
+    },
+    "dripping_candles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:dripping_candles"
+            ]
+          }
+        ]
+      }
+    },
+    "skull_candle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:skull_candle"
+            ]
+          }
+        ]
+      }
+    },
+    "candelabra": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:candelabra"
+            ]
+          }
+        ]
+      }
+    },
+    "smoking_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:smoking_bottle"
+            ]
+          }
+        ]
+      }
+    },
+    "magic_circle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:magic_circle"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

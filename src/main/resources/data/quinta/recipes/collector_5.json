@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BDB",
+    "DLD",
+    "BDB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:emerald_block"
+    },
+    "D": {
+      "item": "quinta:dark_core"
+    },
+    "L": {
+      "item": "quinta:collector_4"
+    }
+  },
+  "result": {
+    "item": "quinta:collector_5"
+  }
+}

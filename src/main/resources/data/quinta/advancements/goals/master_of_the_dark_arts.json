@@ -1,0 +1,26 @@
+{
+  "parent": "quinta:goals/the_dark_arts",
+  "display": {
+    "icon": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.quinta.master_of_the_dark_arts.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.master_of_the_dark_arts.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "rituals": {
+      "trigger": "quinta:ritual",
+      "conditions": {
+        "at_least": 10
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

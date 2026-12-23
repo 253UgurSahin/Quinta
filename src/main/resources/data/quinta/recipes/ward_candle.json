@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QDQ",
+    "BCR",
+    "QSQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "quinta:quintium_ingot"
+    },
+    "C": {
+      "item": "minecraft:candle"
+    },
+    "D": {
+      "item": "quinta:dark_core"
+    },
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "R": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "S": {
+      "item": "minecraft:spider_eye"
+    }
+  },
+  "result": {
+    "item": "quinta:ward_candle"
+  }
+}

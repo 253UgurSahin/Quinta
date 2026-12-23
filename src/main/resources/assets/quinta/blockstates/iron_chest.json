@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,lid=false,locked=false": {
+   "model": "quinta:block/iron_chest"
+  },
+  "facing=north,lid=false,locked=true": {
+   "model": "quinta:block/iron_chest_locked"
+  },
+  "facing=north,lid=true,locked=false": {
+   "model": "quinta:block/iron_chest_lid"
+  },
+  "facing=north,lid=true,locked=true": {
+   "model": "quinta:block/iron_chest_lid"
+  },
+  "facing=east,lid=false,locked=false": {
+   "model": "quinta:block/iron_chest",
+   "y": 90
+  },
+  "facing=east,lid=false,locked=true": {
+   "model": "quinta:block/iron_chest_locked",
+   "y": 90
+  },
+  "facing=east,lid=true,locked=false": {
+   "model": "quinta:block/iron_chest_lid",
+   "y": 90
+  },
+  "facing=east,lid=true,locked=true": {
+   "model": "quinta:block/iron_chest_lid",
+   "y": 90
+  },
+  "facing=south,lid=false,locked=false": {
+   "model": "quinta:block/iron_chest",
+   "y": 180
+  },
+  "facing=south,lid=false,locked=true": {
+   "model": "quinta:block/iron_chest_locked",
+   "y": 180
+  },
+  "facing=south,lid=true,locked=false": {
+   "model": "quinta:block/iron_chest_lid",
+   "y": 180
+  },
+  "facing=south,lid=true,locked=true": {
+   "model": "quinta:block/iron_chest_lid",
+   "y": 180
+  },
+  "facing=west,lid=false,locked=false": {
+   "model": "quinta:block/iron_chest",
+   "y": 270
+  },
+  "facing=west,lid=false,locked=true": {
+   "model": "quinta:block/iron_chest_locked",
+   "y": 270
+  },
+  "facing=west,lid=true,locked=false": {
+   "model": "quinta:block/iron_chest_lid",
+   "y": 270
+  },
+  "facing=west,lid=true,locked=true": {
+   "model": "quinta:block/iron_chest_lid",
+   "y": 270
+  }
+ }
+}

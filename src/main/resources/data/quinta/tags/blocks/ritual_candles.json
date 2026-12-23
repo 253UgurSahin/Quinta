@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:candles",
+    "#minecraft:candle_cakes",
+    "quinta:dripping_candles",
+    "quinta:skull_candle",
+    "quinta:candelabra",
+    "quinta:ward_candle",
+    "quinta:harvest_candle"
+  ]
+}

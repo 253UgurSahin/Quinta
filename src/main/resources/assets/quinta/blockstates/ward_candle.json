@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "quinta:block/ward_candle"
+  },
+  "lit=true": {
+   "model": "quinta:block/ward_candle_lit"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "quinta:block/harvest_candle"
+  },
+  "lit=true": {
+   "model": "quinta:block/harvest_candle_lit"
+  }
+ }
+}

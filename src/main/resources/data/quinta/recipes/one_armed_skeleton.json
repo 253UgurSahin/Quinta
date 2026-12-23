@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GCG",
+    "BKL",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "quinta:gilded_planks"
+    },
+    "C": {
+      "item": "quinta:skull_candle"
+    },
+    "B": {
+      "item": "minecraft:bone_block"
+    },
+    "K": {
+      "item": "quinta:quint_core"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "S": {
+      "item": "quinta:soul"
+    }
+  },
+  "result": {
+    "item": "quinta:one_armed_skeleton"
+  }
+}

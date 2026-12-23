@@ -1,0 +1,27 @@
+{
+  "parent": "quinta:goals/skeleton_crew",
+  "display": {
+    "icon": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancements.quinta.cheating_death.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.cheating_death.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "signed": {
+      "trigger": "quinta:ritual",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:paper"
+          ]
+        }
+      }
+    }
+  }
+}

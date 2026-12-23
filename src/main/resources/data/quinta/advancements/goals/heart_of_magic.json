@@ -1,0 +1,29 @@
+{
+  "parent": "quinta:goals/fifth_element",
+  "display": {
+    "icon": {
+      "item": "quinta:quint_core"
+    },
+    "title": {
+      "translate": "advancements.quinta.heart_of_magic.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.heart_of_magic.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:quint_core"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "quinta:goals/heart_of_magic",
+  "display": {
+    "icon": {
+      "item": "quinta:copper_pouch"
+    },
+    "title": {
+      "translate": "advancements.quinta.bag_of_tricks.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.bag_of_tricks.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "pouch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:copper_pouch",
+              "quinta:iron_pouch",
+              "quinta:golden_pouch",
+              "quinta:diamond_pouch",
+              "quinta:emerald_pouch"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

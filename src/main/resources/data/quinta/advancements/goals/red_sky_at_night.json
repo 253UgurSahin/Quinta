@@ -1,0 +1,27 @@
+{
+  "parent": "quinta:goals/the_dark_arts",
+  "display": {
+    "icon": {
+      "item": "minecraft:red_dye"
+    },
+    "title": {
+      "translate": "advancements.quinta.red_sky_at_night.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.red_sky_at_night.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "called": {
+      "trigger": "quinta:ritual",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:red_dye"
+          ]
+        }
+      }
+    }
+  }
+}

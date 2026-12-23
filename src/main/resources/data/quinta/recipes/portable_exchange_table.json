@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QEQ",
+    "KTK",
+    "QEQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "quinta:quintium_block"
+    },
+    "E": {
+      "item": "minecraft:emerald_block"
+    },
+    "K": {
+      "item": "quinta:quint_core"
+    },
+    "T": {
+      "item": "quinta:exchange_table"
+    }
+  },
+  "result": {
+    "item": "quinta:portable_exchange_table"
+  }
+}

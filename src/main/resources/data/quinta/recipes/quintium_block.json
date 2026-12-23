@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "QQQ",
+    "QQQ",
+    "QQQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "quinta:quintium_ingot"
+    }
+  },
+  "result": {
+    "item": "quinta:quintium_block"
+  }
+}

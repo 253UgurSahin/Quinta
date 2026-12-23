@@ -1,0 +1,31 @@
+{
+  "parent": "quinta:goals/enlightened",
+  "display": {
+    "icon": {
+      "item": "minecraft:diamond_block"
+    },
+    "title": {
+      "translate": "advancements.quinta.the_great_work.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.the_great_work.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "collectors": {
+      "trigger": "quinta:feed_condenser",
+      "conditions": {
+        "item": {
+          "items": [
+            "quinta:collector_5"
+          ]
+        },
+        "at_least": 4
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

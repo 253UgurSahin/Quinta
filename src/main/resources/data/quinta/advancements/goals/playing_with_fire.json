@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/heart_of_darkness",
+  "display": {
+    "icon": {
+      "item": "quinta:alchemists_furnace"
+    },
+    "title": {
+      "translate": "advancements.quinta.playing_with_fire.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.playing_with_fire.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "smelted": {
+      "trigger": "quinta:smelt"
+    }
+  }
+}

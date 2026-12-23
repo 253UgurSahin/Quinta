@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "quinta:quintium_block"
+    },
+    "title": {
+      "translate": "advancements.quinta.root.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.root.description"
+    },
+    "frame": "task",
+    "background": "quinta:textures/gui/goals.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "start": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

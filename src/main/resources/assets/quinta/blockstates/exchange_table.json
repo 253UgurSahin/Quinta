@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "quinta:block/exchange_table"
+  },
+  "facing=east": {
+   "model": "quinta:block/exchange_table",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "quinta:block/exchange_table",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "quinta:block/exchange_table",
+   "y": 270
+  }
+ }
+}

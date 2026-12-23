@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "unlock_right_away": {
+      "trigger": "minecraft:tick"
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "quinta:book_of_quint"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock_right_away",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "quinta:book_of_quint"
+    ]
+  }
+}

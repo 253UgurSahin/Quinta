@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/sleep_tight",
+  "display": {
+    "icon": {
+      "item": "quinta:harvest_candle"
+    },
+    "title": {
+      "translate": "advancements.quinta.green_light.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.green_light.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "grown": {
+      "trigger": "quinta:grow_crop"
+    }
+  }
+}

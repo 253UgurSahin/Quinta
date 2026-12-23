@@ -1,0 +1,77 @@
+{
+  "parent": "quinta:goals/bag_of_tricks",
+  "display": {
+    "icon": {
+      "item": "quinta:emerald_pouch"
+    },
+    "title": {
+      "translate": "advancements.quinta.mixed_bag.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.mixed_bag.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:copper_pouch"
+            ]
+          }
+        ]
+      }
+    },
+    "iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:iron_pouch"
+            ]
+          }
+        ]
+      }
+    },
+    "golden": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:golden_pouch"
+            ]
+          }
+        ]
+      }
+    },
+    "diamond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:diamond_pouch"
+            ]
+          }
+        ]
+      }
+    },
+    "emerald": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:emerald_pouch"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

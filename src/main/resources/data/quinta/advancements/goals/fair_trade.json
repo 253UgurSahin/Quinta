@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/everything_has_a_price",
+  "display": {
+    "icon": {
+      "item": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.quinta.fair_trade.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.fair_trade.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "bought": {
+      "trigger": "quinta:buy"
+    }
+  }
+}

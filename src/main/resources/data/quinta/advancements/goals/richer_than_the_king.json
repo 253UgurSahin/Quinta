@@ -1,0 +1,26 @@
+{
+  "parent": "quinta:goals/quintillionaire",
+  "display": {
+    "icon": {
+      "item": "minecraft:golden_helmet"
+    },
+    "title": {
+      "translate": "advancements.quinta.richer_than_the_king.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.richer_than_the_king.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "quint": {
+      "trigger": "quinta:own_quint",
+      "conditions": {
+        "at_least": 100000000
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

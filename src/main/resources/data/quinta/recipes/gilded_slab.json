@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "quinta:gilded_planks"
+    }
+  },
+  "result": {
+    "item": "quinta:gilded_slab",
+    "count": 6
+  }
+}

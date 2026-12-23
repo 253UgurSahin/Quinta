@@ -1,0 +1,28 @@
+{
+  "parent": "quinta:goals/try_your_luck",
+  "display": {
+    "icon": {
+      "item": "quinta:one_armed_skeleton"
+    },
+    "title": {
+      "translate": "advancements.quinta.the_skeleton_smiles.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.the_skeleton_smiles.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "won": {
+      "trigger": "quinta:gamble",
+      "conditions": {
+        "item": {
+          "items": [
+            "quinta:one_armed_skeleton"
+          ]
+        },
+        "at_least": 20
+      }
+    }
+  }
+}

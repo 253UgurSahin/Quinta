@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/heart_of_magic",
+  "display": {
+    "icon": {
+      "item": "quinta:exchange_table"
+    },
+    "title": {
+      "translate": "advancements.quinta.everything_has_a_price.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.everything_has_a_price.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "sold": {
+      "trigger": "quinta:sell"
+    }
+  }
+}

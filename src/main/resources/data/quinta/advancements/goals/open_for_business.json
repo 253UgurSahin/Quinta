@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/everything_has_a_price",
+  "display": {
+    "icon": {
+      "item": "quinta:market_stall"
+    },
+    "title": {
+      "translate": "advancements.quinta.open_for_business.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.open_for_business.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "offer": {
+      "trigger": "quinta:offer"
+    }
+  }
+}

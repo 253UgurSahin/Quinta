@@ -1,0 +1,27 @@
+{
+  "parent": "quinta:goals/heart_of_darkness",
+  "display": {
+    "icon": {
+      "item": "quinta:ward_candle"
+    },
+    "title": {
+      "translate": "advancements.quinta.sleep_tight.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.sleep_tight.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "lit": {
+      "trigger": "quinta:light_candle",
+      "conditions": {
+        "item": {
+          "items": [
+            "quinta:ward_candle"
+          ]
+        }
+      }
+    }
+  }
+}

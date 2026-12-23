@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/heart_of_darkness",
+  "display": {
+    "icon": {
+      "item": "quinta:condenser"
+    },
+    "title": {
+      "translate": "advancements.quinta.out_of_thin_air.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.out_of_thin_air.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "made": {
+      "trigger": "quinta:condense"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "parent": "quinta:goals/under_lock_and_key",
+  "display": {
+    "icon": {
+      "item": "quinta:emerald_chest"
+    },
+    "title": {
+      "translate": "advancements.quinta.treasure_chamber.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.treasure_chamber.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:copper_chest"
+            ]
+          }
+        ]
+      }
+    },
+    "iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:iron_chest"
+            ]
+          }
+        ]
+      }
+    },
+    "golden": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:golden_chest"
+            ]
+          }
+        ]
+      }
+    },
+    "diamond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:diamond_chest"
+            ]
+          }
+        ]
+      }
+    },
+    "emerald": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:emerald_chest"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

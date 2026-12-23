@@ -1,0 +1,29 @@
+{
+  "parent": "quinta:goals/night_shift",
+  "display": {
+    "icon": {
+      "item": "quinta:collector_5"
+    },
+    "title": {
+      "translate": "advancements.quinta.enlightened.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.enlightened.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "collector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:collector_5"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

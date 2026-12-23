@@ -1,0 +1,35 @@
+{
+  "parent": "quinta:goals/cold_hard_quint",
+  "display": {
+    "icon": {
+      "item": "quinta:golden_quint_coin"
+    },
+    "title": {
+      "translate": "advancements.quinta.dragon_hoard.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.dragon_hoard.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "coins": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:golden_quint_coin"
+            ],
+            "count": {
+              "min": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

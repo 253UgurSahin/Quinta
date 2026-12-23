@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/heart_of_magic",
+  "display": {
+    "icon": {
+      "item": "quinta:shifting_stone"
+    },
+    "title": {
+      "translate": "advancements.quinta.shapeshifter.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.shapeshifter.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "changed": {
+      "trigger": "quinta:shift_blocks"
+    }
+  }
+}

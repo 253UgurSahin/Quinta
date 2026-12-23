@@ -1,0 +1,29 @@
+{
+  "parent": "quinta:goals/root",
+  "display": {
+    "icon": {
+      "item": "quinta:book_of_quint"
+    },
+    "title": {
+      "translate": "advancements.quinta.forbidden_reading.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.forbidden_reading.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:book_of_quint"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

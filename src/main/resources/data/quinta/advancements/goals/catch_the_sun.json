@@ -1,0 +1,33 @@
+{
+  "parent": "quinta:goals/heart_of_darkness",
+  "display": {
+    "icon": {
+      "item": "quinta:collector"
+    },
+    "title": {
+      "translate": "advancements.quinta.catch_the_sun.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.catch_the_sun.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "collector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:collector",
+              "quinta:collector_2",
+              "quinta:collector_3",
+              "quinta:collector_4",
+              "quinta:collector_5"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "quinta:font/initials.png",
+      "ascent": 7,
+      "height": 13,
+      "chars": [
+        "ECDGIB",
+        "FLPQSA",
+        "MWHKTO",
+        "R\u0000\u0000\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

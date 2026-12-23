@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "quinta:block/gilded_slab"
+  },
+  "type=top": {
+   "model": "quinta:block/gilded_slab_top"
+  },
+  "type=double": {
+   "model": "quinta:block/gilded_planks"
+  }
+ }
+}

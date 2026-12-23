@@ -1,0 +1,29 @@
+{
+  "parent": "quinta:goals/root",
+  "display": {
+    "icon": {
+      "item": "quinta:quintium_ingot"
+    },
+    "title": {
+      "translate": "advancements.quinta.fifth_element.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.fifth_element.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:quintium_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

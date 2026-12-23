@@ -1,0 +1,23 @@
+{
+  "parent": "quinta:goals/fair_trade",
+  "display": {
+    "icon": {
+      "item": "minecraft:gold_ingot"
+    },
+    "title": {
+      "translate": "advancements.quinta.quintillionaire.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.quintillionaire.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "quint": {
+      "trigger": "quinta:own_quint",
+      "conditions": {
+        "at_least": 1000000
+      }
+    }
+  }
+}

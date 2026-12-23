@@ -1,0 +1,87 @@
+{
+  "parent": "quinta:goals/catch_the_sun",
+  "display": {
+    "icon": {
+      "item": "minecraft:jack_o_lantern"
+    },
+    "title": {
+      "translate": "advancements.quinta.night_shift.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.night_shift.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "lantern": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "minecraft:jack_o_lantern"
+                ]
+              }
+            }
+          },
+          {
+            "condition": "minecraft:location_check",
+            "offsetY": -1,
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "quinta:collector",
+                  "quinta:collector_2",
+                  "quinta:collector_3",
+                  "quinta:collector_4",
+                  "quinta:collector_5"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "collector": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "quinta:collector",
+                  "quinta:collector_2",
+                  "quinta:collector_3",
+                  "quinta:collector_4",
+                  "quinta:collector_5"
+                ]
+              }
+            }
+          },
+          {
+            "condition": "minecraft:location_check",
+            "offsetY": 1,
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "minecraft:jack_o_lantern"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lantern",
+      "collector"
+    ]
+  ]
+}

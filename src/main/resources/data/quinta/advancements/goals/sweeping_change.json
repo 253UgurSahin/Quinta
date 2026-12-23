@@ -1,0 +1,23 @@
+{
+  "parent": "quinta:goals/shapeshifter",
+  "display": {
+    "icon": {
+      "item": "minecraft:brush"
+    },
+    "title": {
+      "translate": "advancements.quinta.sweeping_change.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.sweeping_change.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "changed": {
+      "trigger": "quinta:shift_blocks",
+      "conditions": {
+        "at_least": 25
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "quinta:goals/fifth_element",
+  "display": {
+    "icon": {
+      "item": "quinta:soul"
+    },
+    "title": {
+      "translate": "advancements.quinta.soul_collector.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.soul_collector.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "soul": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:soul"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

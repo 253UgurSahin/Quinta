@@ -1,0 +1,26 @@
+{
+  "parent": "quinta:goals/general_store",
+  "display": {
+    "icon": {
+      "item": "minecraft:bookshelf"
+    },
+    "title": {
+      "translate": "advancements.quinta.everything_must_go.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.everything_must_go.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "items": {
+      "trigger": "quinta:know_items",
+      "conditions": {
+        "at_least": 500
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

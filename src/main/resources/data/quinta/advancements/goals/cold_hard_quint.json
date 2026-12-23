@@ -1,0 +1,31 @@
+{
+  "parent": "quinta:goals/everything_has_a_price",
+  "display": {
+    "icon": {
+      "item": "quinta:copper_quint_coin"
+    },
+    "title": {
+      "translate": "advancements.quinta.cold_hard_quint.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.cold_hard_quint.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "coin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:copper_quint_coin",
+              "quinta:iron_quint_coin",
+              "quinta:golden_quint_coin"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

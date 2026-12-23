@@ -1,0 +1,29 @@
+{
+  "parent": "quinta:goals/soul_collector",
+  "display": {
+    "icon": {
+      "item": "quinta:dark_core"
+    },
+    "title": {
+      "translate": "advancements.quinta.heart_of_darkness.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.heart_of_darkness.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:dark_core"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

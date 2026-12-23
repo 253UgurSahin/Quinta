@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/out_of_thin_air",
+  "display": {
+    "icon": {
+      "item": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.quinta.hands_off.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.hands_off.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "filled": {
+      "trigger": "quinta:fill_chest"
+    }
+  }
+}

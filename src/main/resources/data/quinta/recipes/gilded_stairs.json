@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "quinta:gilded_planks"
+    }
+  },
+  "result": {
+    "item": "quinta:gilded_stairs",
+    "count": 4
+  }
+}

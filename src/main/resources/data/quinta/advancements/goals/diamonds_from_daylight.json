@@ -1,0 +1,27 @@
+{
+  "parent": "quinta:goals/hands_off",
+  "display": {
+    "icon": {
+      "item": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancements.quinta.diamonds_from_daylight.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.diamonds_from_daylight.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "diamond": {
+      "trigger": "quinta:condense",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:diamond"
+          ]
+        }
+      }
+    }
+  }
+}

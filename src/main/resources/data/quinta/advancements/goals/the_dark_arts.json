@@ -1,0 +1,23 @@
+{
+  "parent": "quinta:goals/heart_of_darkness",
+  "display": {
+    "icon": {
+      "item": "quinta:magic_circle"
+    },
+    "title": {
+      "translate": "advancements.quinta.the_dark_arts.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.the_dark_arts.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "rituals": {
+      "trigger": "quinta:ritual",
+      "conditions": {
+        "at_least": 5
+      }
+    }
+  }
+}

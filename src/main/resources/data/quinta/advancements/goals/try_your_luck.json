@@ -1,0 +1,23 @@
+{
+  "parent": "quinta:goals/heart_of_magic",
+  "display": {
+    "icon": {
+      "item": "quinta:roulette_table"
+    },
+    "title": {
+      "translate": "advancements.quinta.try_your_luck.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.try_your_luck.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "played": {
+      "trigger": "quinta:gamble",
+      "conditions": {
+        "at_least": 0
+      }
+    }
+  }
+}

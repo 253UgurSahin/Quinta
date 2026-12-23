@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSQ",
+    "SKD",
+    "QDD"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stone"
+    },
+    "Q": {
+      "item": "quinta:quintium_ingot"
+    },
+    "K": {
+      "item": "quinta:quint_core"
+    },
+    "D": {
+      "item": "minecraft:deepslate"
+    }
+  },
+  "result": {
+    "item": "quinta:shifting_stone"
+  }
+}

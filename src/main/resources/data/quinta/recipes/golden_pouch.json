@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "LKL",
+    "LBL"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "B": {
+      "item": "minecraft:gold_block"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "K": {
+      "item": "quinta:quint_core"
+    }
+  },
+  "result": {
+    "item": "quinta:golden_pouch"
+  }
+}

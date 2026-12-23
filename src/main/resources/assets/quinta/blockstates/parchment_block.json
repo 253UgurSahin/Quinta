@@ -1,0 +1,26 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "quinta:block/parchment_block",
+    "weight": 9
+   },
+   {
+    "model": "quinta:block/parchment_block_text",
+    "weight": 3
+   },
+   {
+    "model": "quinta:block/parchment_block_sun",
+    "weight": 1
+   },
+   {
+    "model": "quinta:block/parchment_block_stars",
+    "weight": 1
+   },
+   {
+    "model": "quinta:block/parchment_block_sign",
+    "weight": 1
+   }
+  ]
+ }
+}

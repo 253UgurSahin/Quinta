@@ -1,0 +1,23 @@
+{
+  "parent": "quinta:goals/everything_has_a_price",
+  "display": {
+    "icon": {
+      "item": "minecraft:barrel"
+    },
+    "title": {
+      "translate": "advancements.quinta.general_store.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.general_store.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "items": {
+      "trigger": "quinta:know_items",
+      "conditions": {
+        "at_least": 100
+      }
+    }
+  }
+}

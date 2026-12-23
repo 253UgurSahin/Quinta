@@ -1,0 +1,28 @@
+{
+  "parent": "quinta:goals/try_your_luck",
+  "display": {
+    "icon": {
+      "item": "minecraft:gold_nugget"
+    },
+    "title": {
+      "translate": "advancements.quinta.on_the_nose.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.on_the_nose.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "won": {
+      "trigger": "quinta:gamble",
+      "conditions": {
+        "item": {
+          "items": [
+            "quinta:roulette_table"
+          ]
+        },
+        "at_least": 36
+      }
+    }
+  }
+}

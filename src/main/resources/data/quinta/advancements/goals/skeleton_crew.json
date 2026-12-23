@@ -1,0 +1,27 @@
+{
+  "parent": "quinta:goals/heart_of_darkness",
+  "display": {
+    "icon": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.quinta.skeleton_crew.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.skeleton_crew.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "called": {
+      "trigger": "quinta:ritual",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:iron_sword"
+          ]
+        }
+      }
+    }
+  }
+}

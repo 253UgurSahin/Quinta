@@ -1,0 +1,81 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "minecraft:block/dark_oak_planks",
+  "sheet": "quinta:block/roulette_table",
+  "flame": "quinta:block/flame"
+ },
+ "elements": [
+  {
+   "from": [
+    7.5,
+    12.6,
+    7.5
+   ],
+   "to": [
+    8.5,
+    13.6,
+    8.5
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      6.0,
+      2.0,
+      6.125,
+      2.125
+     ],
+     "texture": "#sheet"
+    },
+    "north": {
+     "uv": [
+      6.0,
+      2.0,
+      6.125,
+      2.125
+     ],
+     "texture": "#sheet"
+    },
+    "east": {
+     "uv": [
+      6.0,
+      2.0,
+      6.125,
+      2.125
+     ],
+     "texture": "#sheet"
+    },
+    "west": {
+     "uv": [
+      6.0,
+      2.0,
+      6.125,
+      2.125
+     ],
+     "texture": "#sheet"
+    },
+    "up": {
+     "uv": [
+      6.0,
+      2.0,
+      6.125,
+      2.125
+     ],
+     "texture": "#sheet",
+     "rotation": 180
+    },
+    "down": {
+     "uv": [
+      6.0,
+      2.0,
+      6.125,
+      2.125
+     ],
+     "texture": "#sheet",
+     "rotation": 180
+    }
+   }
+  }
+ ]
+}
