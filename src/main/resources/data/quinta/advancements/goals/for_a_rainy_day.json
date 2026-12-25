@@ -1,0 +1,29 @@
+{
+  "parent": "quinta:goals/catch_the_sun",
+  "display": {
+    "icon": {
+      "item": "quinta:quint_vessel"
+    },
+    "title": {
+      "translate": "advancements.quinta.for_a_rainy_day.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.for_a_rainy_day.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "vessel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quinta:quint_vessel"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

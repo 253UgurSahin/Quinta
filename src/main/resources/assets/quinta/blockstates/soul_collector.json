@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "quinta:block/soul_collector"
+  },
+  "lit=true": {
+   "model": "quinta:block/soul_collector_lit"
+  }
+ }
+}

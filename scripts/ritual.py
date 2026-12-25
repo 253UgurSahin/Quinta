@@ -5,9 +5,43 @@ import menus,letters,dark
 from menus import at,whole
 W,H=276,238
 SX,SY,R0,R1,RM=202,64,53,42.5,14.5      # the star: middle, outer ring, the offerings and the middle hollow
-ICONS=(28,42,23,21,9.6)                 # first round hollow, step to the right and down, size
+ICONS=(24,42,20,21,9.6)                 # first round hollow, step to the right and down, size
 def split(t): return [r.ljust(16,'.')[:16] for r in t.strip('\n').split('\n')]
 PICTURES={
+'soul_reaper':("""
+................
+..ooooooooooo...
+.oRRRRRRRRRRro..
+.oRroooooorRro..
+.oRocCCCcorRro..
+.oRoCWWWCorRro..
+.oRoWkWkWorRro..
+.oRoWWWWWorRro..
+.oRocWkWcorRro..
+.oRrocCcorrRro..
+.oRrrooorrrRro..
+.oRRRRRRRRRRro..
+.orPPPPPPPPPpo..
+.orpPpPpPpPppo..
+..ooooooooooo...
+................""",{'o':'140a12','R':'6b2f8f','r':'45205f','c':'1d7f88','C':'5fd4cc','W':'e4fff6','k':'0c2a30','P':'efe3bd','p':'b9a272'}),
+'whispers':("""
+................
+.oooooooooooooo.
+.oPPPpPPPPpPPPo.
+.oPrPPPPPPPPPpo.
+..oPrPPPkkkPPo..
+..oPPrPkWWWkPo..
+.oPpPrkWWWWWkPo.
+.oPPPPkWkWkWkPo.
+.oPPPrkWWkWWkPo.
+..oPPPrkWWWkPo..
+..oPPPPkWkWkPo..
+.oPPRPRPkkkPPpo.
+.oPPPRPPPPPrPPo.
+.oPpRPRPPpPPPPo.
+.oooooooooooooo.
+................""",{'o':'3a2612','P':'e2d0a0','p':'c2aa74','r':'8a5a2c','R':'c3231d','k':'2a1a10','W':'fbf3da'}),
 'servant':("""
 .....oooooo.....
 ...ooHHHHhhoo...
@@ -202,7 +236,7 @@ def moon_icon():
     for x,y0,y1 in((5,12,14),(8,13,15),(11,12,13)):
         for y in range(y0,y1+1): a.px(x,y,c('b01a1c') if y<y1 else c('6d0f14'))
     return a
-NAMES=('dark_core','servant','pale_horse','return','vampire','evil_eye','pact','racing_sun','storm','blood_moon')
+NAMES=('dark_core','soul_reaper','servant','pale_horse','return','vampire','evil_eye','whispers','pact','racing_sun','storm','blood_moon')
 
 def book():
     a=menus.table(W,H); x0,y0,x1,y1=4,4,271,147
@@ -240,7 +274,7 @@ def star(a):
     ink.circle(SX,SY,RM+4,.8)
     for i,s in enumerate((ZODIAC[7],ZODIAC[9],ZODIAC[4],ZODIAC[3],ZODIAC[0])):     # the signs of dark things between the points
         x,y=at(36.2,i*72+36); ink.rows(round(SX+x-3.5),round(SY+y-3.5),s,.95)
-    for p in pts: x,y=whole(p); medallion(a,SX+x,SY+y,9.6,IRON,(c('150a0a'),c('2a1210'),c('3c1a16')))
+    for p in pts: x,y=whole(p); medallion(a,SX+x,SY+y,9.6,IRON)
     medallion(a,SX,SY,RM,IRON,(c('1d0808'),c('33100e'),c('481714')))
 def bones(a,x,y):
     """Two crossed bones in ink."""
@@ -252,7 +286,7 @@ def panel():
     a=book(); ink=Pen(a,INK,51); faint=Pen(a,FADED,52,.75); red=Pen(a,BLOOD,53,.9)
     menus.initial_box(a,15,10)
     x0,y0,dx,dy,r=ICONS
-    for i in range(10): medallion(a,x0+i%5*dx,y0+i//5*dy,r,IRON,(c('150a0a'),c('2a1210'),c('3c1a16')))
+    for i in range(12): medallion(a,x0+i%6*dx,y0+i//6*dy,r,IRON,(c('150a0a'),c('2a1210'),c('3c1a16')))
     faint.line(17,76,130,76,.8)
     for x in range(-4,5): red.dot(74+x,76+(abs(x)-4 if abs(x)<4 else 0),.9)
     for x in range(-2,3): red.dot(74+x,76+2-abs(x),.8)
@@ -356,7 +390,7 @@ if __name__=='__main__':
     im=panel().image(); INKC,REDC,GOLDC=(33,19,11,255),(124,23,18,255),(240,196,92,255)
     magic.initial(im,18,13,'S'); magic.gothic(im,37,16,'ervant of Bone',INKC)
     x0,y0,dx,dy,r=ICONS
-    for i,n in enumerate(NAMES): p=icon(n).image(); im.alpha_composite(p,(x0+i%5*dx-8,y0+i//5*dy-8))
+    for i,n in enumerate(NAMES): p=icon(n).image(); im.alpha_composite(p,(x0+i%6*dx-8,y0+i//6*dy-8))
     p=icon('servant').image(); im.alpha_composite(p,(SX-8,SY-8))
     for i,n in enumerate(('iron_sword','iron_helmet','bone_block_side','string','leather')): x,y=whole(at(R1,i*72)); mock.put(im,n,SX+x-8,SY+y-8)
     for k,t in enumerate(('A skeleton rises to','serve you. It fights at','your side, and bones','make it well again.')): mock.text(im,17,80+k*9,t,INKC)
@@ -366,7 +400,7 @@ if __name__=='__main__':
     im.alpha_composite(magic.seal().image(),(36,152))
     s=2; pic=I.new('RGB',(W*s+20+480,H*s+20),(90,90,96)); im=im.resize((W*s,H*s),0); pic.paste(im,(10,10),im)
     x=W*s+20
-    for i,n in enumerate(NAMES): p=icon(n).image().resize((80,80),0); pic.paste(p,(x+i%5*92,10+i//5*92),p)
+    for i,n in enumerate(NAMES): p=icon(n).image().resize((80,80),0); pic.paste(p,(x+i%6*80,10+i//6*92),p)
     p=servant().image().resize((64*5,32*5),0); pic.paste((60,60,70),(x,200,x+320,360)); pic.paste(p,(x,200),p)
     p=moon().image().resize((128,128),0); pic.paste((8,8,20),(x+330,200,x+458,328)); pic.paste(p,(x+330,200),p)
     p=glowing_circle().image().resize((96,96),0); pic.paste((30,20,20),(x,370,x+96,466)); pic.paste(p,(x,370),p)

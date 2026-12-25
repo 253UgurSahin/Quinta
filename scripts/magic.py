@@ -57,8 +57,8 @@ CH=188; DX,DY=62,82; BASIN=22.4; DIAL=32.5      # height, middle of the dial, an
 def light_at(i):
     """Where the lamp of light level i+1 is. They run from the lower left over the top to the lower right."""
     return at(DIAL,-133+i*19)
-USERS=(50,163,22.5)                             # the first round hollow and the step, as in CollectorScreen
-def collector(users=8):
+USERS=(45,163,18.4)                             # the first round hollow and the step, as in CollectorScreen
+def collector(users=10):
     a=menus.table(W,CH)
     for k in range(3): a.rect(14,131+k,208,1,c('000000'),.45-.12*k)
     parchment(a,8,5,216,126,71,None,True)
@@ -83,6 +83,7 @@ def collector(users=8):
     r=random.Random(3)
     for _ in range(26):
         an,d=r.random()*2*math.pi,r.random()**.5*(BASIN-2); a.px(DX+d*math.cos(an),DY+d*math.sin(an),c(r.choice(('5a4a22','7d6427','c9a040','3a3018'))))
+    medallion(a,180,20,9.6)                     # where the lens lies
     faint.line(112,68,213,68,.7)
     for x in range(-3,4): faint.dot(162+x,68+abs(x)-3 if abs(x)<3 else 68,.9)
     # the shelf with what is near
@@ -126,7 +127,7 @@ def sheet():
     import ritual
     add('ritual',240,72,ritual.panel())
     for i,n in enumerate(ritual.NAMES): add('ritual_'+n,i*16,264,ritual.icon(n))
-    for i,n in enumerate(('soul','quint','candle','blood')): add('need_'+n,164+i*10,264,ritual.small(n))
+    for i,n in enumerate(('soul','quint','candle','blood')): add('need_'+n,200+i*10,264,ritual.small(n))
     import games
     games.put(add); games.overlays(big)
     return big

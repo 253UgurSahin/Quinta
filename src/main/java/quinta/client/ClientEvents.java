@@ -71,6 +71,18 @@ public final class ClientEvents {
             event.registerBlockEntityRenderer(Quinta.ROULETTE_ENTITY.get(), context -> new GameRenderers.Roulette());
             event.registerBlockEntityRenderer(Quinta.SKELETON_ENTITY.get(), context -> new GameRenderers.Skeleton());
             event.registerEntityRenderer(Quinta.SERVANT.get(), ServantRenderer::new);
+            event.registerEntityRenderer(Quinta.TRADER.get(), context -> new DarkRenderer<>(context, DarkModel.TRADER, "night_trader", 1, 0.5f));
+            event.registerEntityRenderer(Quinta.NOSFERATU.get(), context -> new DarkRenderer<>(context, DarkModel.NOSFERATU, "nosferatu", 1, 0.4f));
+            event.registerEntityRenderer(Quinta.GRAVEKEEPER.get(), context -> new DarkRenderer<>(context, DarkModel.GRAVEKEEPER, "gravekeeper", 1.3f, 0.7f));
+            event.registerEntityRenderer(Quinta.COUNTESS.get(), context -> new DarkRenderer<>(context, DarkModel.COUNTESS, "blood_countess", 1.05f, 0.5f));
+        }
+
+        @SubscribeEvent
+        public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            event.registerLayerDefinition(DarkModel.TRADER, DarkModel::trader);
+            event.registerLayerDefinition(DarkModel.NOSFERATU, DarkModel::nosferatu);
+            event.registerLayerDefinition(DarkModel.GRAVEKEEPER, DarkModel::gravekeeper);
+            event.registerLayerDefinition(DarkModel.COUNTESS, DarkModel::countess);
         }
     }
 }

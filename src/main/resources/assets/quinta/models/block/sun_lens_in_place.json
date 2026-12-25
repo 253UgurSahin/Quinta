@@ -1,0 +1,48 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "quinta:block/sun_lens",
+  "lens": "quinta:block/sun_lens"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    15.2,
+    0
+   ],
+   "to": [
+    16,
+    15.2,
+    16
+   ],
+   "forge_data": {
+    "block_light": 9,
+    "sky_light": 9
+   },
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#lens"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#lens"
+    }
+   }
+  }
+ ]
+}

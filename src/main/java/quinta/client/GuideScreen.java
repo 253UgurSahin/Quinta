@@ -70,7 +70,7 @@ public final class GuideScreen extends Screen {
     private static final int FADED = 0x7A5C36;
     private static final Style RED = Style.EMPTY.withColor(GrimoireScreen.RED);
     private static final int[] PAGE_X = {19, 156};
-    private static final int PAGE_Y = 37, PAGE_WIDTH = 124, LINE = 9, CONTENTS_LINE = 12, CHAPTER_X = 49, CHAPTER_Y = 196;
+    private static final int PAGE_Y = 37, PAGE_WIDTH = 124, LINE = 9, CONTENTS_LINE = 11, CHAPTER_X = 40, CHAPTER_Y = 196;
     private static final int[][] FLAMES = {{11, 180}, {29, 188}, {262, 178}};
     /** How far we look down on blocks, in degrees. The circle they stand on is painted to match. */
     private static final float TILT = 25;
@@ -431,12 +431,12 @@ public final class GuideScreen extends Screen {
         draw(g, GrimoireScreen.MAGIC, sprite, x, y, GrimoireScreen.SHEET_WIDTH, GrimoireScreen.SHEET_HEIGHT);
     }
 
-    /** Two rows of rituals to pick from, and what the picked one does. */
+    /** Three rows of rituals to pick from, and what the picked one does. */
     private int drawRituals(GuiGraphics g, int page, int x, int y) {
         Ritual[] rituals = Ritual.values();
         for (int i = 0; i < rituals.length; i++) {
             Guide.Place place = new Guide.Place(page, i);
-            int column = x + i % 5 * 25 + 1, row = y + 1 + i / 5 * 25;
+            int column = x + i % 4 * 32 + 3, row = y + 1 + i / 4 * 24;
             draw(g, HOLLOW, column, row);
             if (i == PICKED[page]) draw(g, PICK, column - 3, row - 3);
             drawMagic(g, icon(rituals[i]), column + 3, row + 3);
@@ -447,7 +447,7 @@ public final class GuideScreen extends Screen {
             links.add(new Link(column, row, 22, 22, () -> lookUp(place)));
         }
         Ritual picked = rituals[PICKED[page]];
-        y = drawText(g, picked.title().copy().withStyle(RED), x, y + 56, PAGE_WIDTH) + 2;
+        y = drawText(g, picked.title().copy().withStyle(RED), x, y + 76, PAGE_WIDTH) + 2;
         return drawText(g, Component.translatable("ritual.quinta." + picked.id() + ".text"), x, y, PAGE_WIDTH);
     }
 
@@ -470,7 +470,7 @@ public final class GuideScreen extends Screen {
     }
 
     private void drawNeed(GuiGraphics g, int kind, Component text, int x, int y) {
-        drawMagic(g, Sprite.magic(164 + kind * 10, 264, 9, 9), x, y);
+        drawMagic(g, Sprite.magic(200 + kind * 10, 264, 9, 9), x, y);
         g.drawString(font, text, x + 11, y + 1, GrimoireScreen.INK, false);
     }
 

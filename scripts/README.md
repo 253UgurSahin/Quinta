@@ -30,6 +30,8 @@ python scripts/make_resources.py
 | `shop.py` | Alchemist's Furnace and Market Stall menus |
 | `magic.py` | Light Collector menu, and the parts that several menus share |
 | `ritual.py` | the grimoire with the rituals, the Servant of Bone and the Blood Moon |
+| `night.py` | the bosses, the Nosferatu, the Night Trader, the lenses, the Quint Vessel and the Soul Collector |
+| `haunted.py` | the crypt and the chapel, and where the world puts them |
 | `guide.py` | the Book of Quint |
 | `pouch.py` | the five pouches |
 | `chest.py` | the five chests and their menus |

@@ -1,0 +1,28 @@
+{
+  "parent": "quinta:goals/rest_in_peace",
+  "display": {
+    "icon": {
+      "item": "quinta:blood_chalice"
+    },
+    "title": {
+      "translate": "advancements.quinta.the_last_drop.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.the_last_drop.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "beaten": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "quinta:blood_countess"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

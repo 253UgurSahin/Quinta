@@ -1,0 +1,10 @@
+{
+  "type": "quinta:haunted_place",
+  "biomes": "#quinta:has_structure/forgotten_crypt",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "quinta:forgotten_crypt",
+  "start_height": -12,
+  "steepest": 5
+}

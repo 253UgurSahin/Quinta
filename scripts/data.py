@@ -25,7 +25,7 @@ CORE,INGOT,DARK,SOUL=Q+'quint_core',Q+'quintium_ingot',Q+'dark_core',Q+'soul'
 # the guide: cheap, and in the recipe book from the first moment, like the crafting table
 w('data/quinta/recipes/book_of_quint',{'type':'minecraft:crafting_shapeless','category':'misc','ingredients':[{'item':MC+i} for i in ('book','copper_ingot','lapis_lazuli')],'result':{'item':Q+'book_of_quint'}})
 w('data/quinta/advancements/recipes/book_of_quint',{'parent':'minecraft:recipes/root','criteria':{'unlock_right_away':{'trigger':'minecraft:tick'},'has_recipe':{'trigger':'minecraft:recipe_unlocked','conditions':{'recipe':Q+'book_of_quint'}}},'requirements':[['unlock_right_away','has_recipe']],'rewards':{'recipes':[Q+'book_of_quint']}})
-shaped('quint_core',['RQR','QDQ','RQR'],INGOT,R=MC+'redstone',Q=INGOT,D=MC+'diamond')
+shaped('quint_core',['RQR','QDQ','RQR'],INGOT,R=MC+'redstone',Q=INGOT,D=MC+'diamond'); FILES['data/quinta/recipes/quint_core']['result']['count']=2
 shaped('shifting_stone',['SSQ','SKD','QDD'],CORE,S=MC+'stone',Q=INGOT,K=CORE,D=MC+'deepslate')
 for metal in ('copper','iron','golden','diamond','emerald'):
     shaped(f'{metal}_pouch',['SBS','LKL','LBL'],CORE,S=MC+'string',B=f"{MC}{metal.replace('golden','gold')}_block",L=MC+'leather',K=CORE)
@@ -38,8 +38,8 @@ shaped('condenser',['IHI','SDS','ICI'],DARK,I=MC+'iron_ingot',H=MC+'hopper',S=MC
 shaped('collector',['GGG','CDC','CFC'],DARK,G=MC+'glass',C=MC+'copper_ingot',D=DARK,F=MC+'furnace')
 for level,metal in ((2,'iron'),(3,'gold'),(4,'diamond'),(5,'emerald')):
     before=Q+('collector' if level==2 else f'collector_{level-1}')
-    top,sides,under={2:'DKK',3:'DKD',4:'DDK',5:'DDD'}[level]        # one Dark Core more for every level
-    shaped(f'collector_{level}',[f'B{top}B',f'{sides}L{sides}',f'B{under}B'],before,B=f'{MC}{metal}_block',D=DARK,L=before,**({'K':CORE} if level<5 else {}))
+    loose=metal if level>3 else metal+'_ingot'
+    shaped(f'collector_{level}',['MDM','KLK','MBM'] if level<4 else ['MBM','DLD','MKM'],before,M=MC+loose,B=f'{MC}{metal}_block',D=DARK,K=CORE,L=before)
 # Quintium: the fifth essence, out of five vanilla ores
 w('data/quinta/recipes/quintium_ingot',{'type':'minecraft:crafting_shapeless','category':'misc','ingredients':[{'item':MC+i} for i in ('copper_ingot','iron_ingot','gold_ingot','redstone','lapis_lazuli')],'result':{'item':INGOT,'count':2}}); unlock('quintium_ingot',MC+'gold_ingot')
 shaped('quintium_block',['QQQ','QQQ','QQQ'],INGOT,'building',Q=INGOT)
@@ -54,6 +54,10 @@ shaped('harvest_candle',['QDQ','WCP','QBQ'],DARK,Q=INGOT,C=MC+'candle',D=DARK,W=
 # black magic
 shaped('ritual_dagger',['Q','Q','B'],INGOT,'equipment',Q=INGOT,B=MC+'bone')
 shaped('mending_charm',[' S ','DKD',' A '],CORE,'equipment',S=MC+'string',D=MC+'diamond',K=CORE,A=MC+'anvil')
+# what helps the collectors: a sign of the sun, of the moon and of what can go far
+for lens,middle in(('sun','gold_block'),('moon','amethyst_block'),('far','ender_pearl')): shaped(lens+'_lens',['GQG','QXQ','GQG'],Q+'collector',G=MC+'glass',Q=INGOT,X=MC+middle)
+shaped('quint_vessel',['GKG','G G','QDQ'],DARK,G=MC+'glass',K=CORE,Q=Q+'quintium_block',D=DARK)
+shaped('soul_collector',['BDB','BSB','PPP'],DARK,B=MC+'iron_bars',D=DARK,S=SOUL,P=MC+'polished_deepslate')
 # games of chance
 shaped('roulette_table',['RKB','GGG','P P'],CORE,'building',R=MC+'red_wool',K=CORE,B=MC+'black_wool',G=Q+'gilded_planks',P='#minecraft:planks')
 shaped('one_armed_skeleton',['GCG','BKL','GSG'],SOUL,'building',G=Q+'gilded_planks',C=Q+'skull_candle',B=MC+'bone_block',K=CORE,L=MC+'lever',S=SOUL)
@@ -79,7 +83,7 @@ w('data/quinta/recipes/quintium_ingot_from_block',{'type':'minecraft:crafting_sh
 collectors=['collector']+[f'collector_{i}' for i in range(2,6)]
 chests=[m+'_chest' for m in ('copper','iron','golden','diamond','emerald')]
 ornaments=['dripping_candles','skull_candle','candelabra','smoking_bottle','magic_circle']
-simple=['quintium_block','exchange_table','condenser','alchemists_furnace','ward_candle','harvest_candle','gilded_planks','gilded_stairs','parchment_block','red_damask']+ornaments+collectors+chests
+simple=['quintium_block','exchange_table','condenser','alchemists_furnace','ward_candle','harvest_candle','gilded_planks','gilded_stairs','parchment_block','red_damask','quint_vessel','soul_collector']+ornaments+collectors+chests
 def drops(block,entry,*conditions):
     w(f'data/quinta/loot_tables/blocks/{block}',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':Q+block,**entry}],'conditions':[*conditions,{'condition':'minecraft:survives_explosion'}]}]})
 state=lambda block,**p:{'condition':'minecraft:block_state_property','block':Q+block,'properties':p}
@@ -89,21 +93,44 @@ for b in ('roulette_table','one_armed_skeleton'): drops(b,{},state(b,main='true'
 drops('gilded_slab',{'functions':[{'function':'minecraft:set_count','count':2,'conditions':[state('gilded_slab',type='double')]}]})
 def tag(path,*vals): w('data/'+path,{'values':list(vals)})
 qs=lambda l:[Q+x for x in l]
-tag('minecraft/tags/blocks/mineable/pickaxe',*qs(['quintium_block','condenser','alchemists_furnace','skull_candle','candelabra']+collectors))
+tag('minecraft/tags/blocks/mineable/pickaxe',*qs(['quintium_block','condenser','alchemists_furnace','skull_candle','candelabra','soul_collector','ancient_coffin']+collectors))
 tag('minecraft/tags/blocks/mineable/axe',*qs(['exchange_table','market_stall','roulette_table','one_armed_skeleton','gilded_planks','gilded_stairs','gilded_slab']+chests))
 for kind in ('blocks','items'): tag(f'minecraft/tags/{kind}/stairs',Q+'gilded_stairs'); tag(f'minecraft/tags/{kind}/slabs',Q+'gilded_slab')
 for kind in ('blocks','items'): tag(f'forge/tags/{kind}/chests',*qs(chests))
 tag('minecraft/tags/blocks/wool',Q+'red_damask')      # quick to cut with shears, and it muffles sounds
-for boss in ('dragon','wither'): tag(f'minecraft/tags/blocks/{boss}_immune',Q+'market_stall')
+for boss in ('dragon','wither'): tag(f'minecraft/tags/blocks/{boss}_immune',*qs(['market_stall','ancient_coffin']))
+tag('forge/tags/entity_types/bosses',*qs(['gravekeeper','blood_countess']))
 tag('quinta/tags/blocks/helped_by_harvest_candle','#minecraft:crops',MC+'cocoa',MC+'sweet_berry_bush')
 tag('minecraft/tags/blocks/needs_iron_tool',*qs(['quintium_block']))
 tag('quinta/tags/blocks/filled_by_condenser','#forge:chests','#forge:barrels','#minecraft:shulker_boxes')
 for kind in ('blocks','items'):
     tag(f'forge/tags/{kind}/storage_blocks/quintium',Q+'quintium_block'); tag(f'forge/tags/{kind}/storage_blocks','#forge:storage_blocks/quintium')
 tag('minecraft/tags/items/bookshelf_books',Q+'book_of_quint')
-tag('minecraft/tags/items/swords',Q+'ritual_dagger')
+tag('minecraft/tags/items/swords',*qs(['ritual_dagger','reapers_scythe']))
 tag('quinta/tags/blocks/ritual_candles','#minecraft:candles','#minecraft:candle_cakes',*qs(['dripping_candles','skull_candle','candelabra','ward_candle','harvest_candle']))
 tag('forge/tags/items/ingots/quintium',INGOT); tag('forge/tags/items/ingots','#forge:ingots/quintium')
+
+# ---- the dead: where they sleep, and what they leave ----
+import haunted
+FILES.update(haunted.files())
+def rolls(low,high=None): return low if high is None else {'type':'minecraft:uniform','min':low,'max':high}
+def loot(item,low=1,high=None,weight=None,*functions):
+    count=[] if (low,high)==(1,None) else [{'function':'minecraft:set_count','count':rolls(low,high)}]
+    return {'type':'minecraft:item','name':item,**({'weight':weight} if weight else {}),**({'functions':[*count,*functions]} if count or functions else {})}
+def pool(entries,times=1,*conditions): return {'rolls':times,'entries':entries,**({'conditions':list(conditions)} if conditions else {})}
+reaper={'function':'minecraft:set_enchantments','enchantments':{Q+'soul_reaper':1}}
+more={'function':'minecraft:looting_enchant','count':rolls(0,2)}; chance=lambda k:{'condition':'minecraft:random_chance','chance':k}
+def dies(name,*pools): w(f'data/quinta/loot_tables/entities/{name}',{'type':'minecraft:entity','pools':list(pools)})
+dies('gravekeeper',pool([loot(Q+'reapers_scythe')]),pool([loot(SOUL,8,12,None,more)]),pool([loot(MC+'bone',4,9)]),pool([loot(MC+'book',1,None,None,reaper)],1,chance(.5)))
+dies('blood_countess',pool([loot(Q+'blood_chalice')]),pool([loot(SOUL,8,12,None,more)]),pool([loot(MC+'redstone',6,12)]),pool([loot(MC+'book',1,None,None,reaper)],1,chance(.5)))
+dies('nosferatu',pool([loot(MC+'bone',0,2,None,more)]),pool([loot(MC+'redstone',0,2,None,more)]),pool([loot(SOUL)],1,{'condition':'minecraft:killed_by_player'},chance(.25)))
+def treasure(name,*own):
+    w(f'data/quinta/loot_tables/chests/{name}',{'type':'minecraft:chest','pools':[
+        pool([loot(INGOT,2,6,8),loot(SOUL,1,3,8),loot(Q+'copper_quint_coin',3,9,8),loot(Q+'iron_quint_coin',1,3,4),loot(MC+'gold_ingot',2,6,6),loot(MC+'experience_bottle',2,5,5),loot(MC+'name_tag',1,None,2),
+              loot(MC+'saddle',1,None,2),loot(MC+'book',1,None,1,reaper),*own],rolls(4,6)),
+        pool([loot(MC+'bone',1,4,5),loot(MC+'cobweb',1,3,3),loot(MC+'candle',1,4,4),loot(Q+'dripping_candles',1,2,3),loot(Q+'skull_candle',1,None,3)],rolls(2,4))]})
+treasure('forgotten_crypt',loot(MC+'iron_ingot',2,6,6),loot(MC+'coal',3,8,5),loot(MC+'soul_lantern',1,3,4),loot(MC+'diamond',1,2,2))
+treasure('blood_chapel',loot(MC+'glass_bottle',2,5,4),loot(MC+'redstone',4,10,5),loot(MC+'golden_apple',1,None,2),loot(Q+'candelabra',1,None,3),loot(MC+'ender_pearl',1,2,3))
 
 # ---- goals: advancements of the game itself, on a tab of their own ----
 GOALS={}
@@ -148,19 +175,29 @@ goal('try_your_luck','heart_of_magic',Q+'roulette_table','Try Your Luck','Play f
 goal('on_the_nose','try_your_luck',MC+'gold_nugget','On the Nose','Win with a bet on a single number at a Roulette Table','goal',won=feat('gamble',Q+'roulette_table',36))
 goal('the_skeleton_smiles','try_your_luck',Q+'one_armed_skeleton','The Skeleton Smiles','Get 20 times your bet or more out of a One-Armed Skeleton','goal',won=feat('gamble',Q+'one_armed_skeleton',20))
 # black magic
-goal('soul_collector','fifth_element',SOUL,'Soul Collector','Kill a monster with a Ritual Dagger and take its Soul',soul=has('soul'))
+goal('soul_collector','fifth_element',SOUL,'You Reap What You Sow','Kill a monster with a Ritual Dagger and take its Soul',soul=has('soul'))
 goal('heart_of_darkness','soul_collector',DARK,'Heart of Darkness','Make a Dark Core in a ritual at a Magic Circle. The machines need one',core=has('dark_core'))
 goal('skeleton_crew','heart_of_darkness',MC+'skeleton_skull','Skeleton Crew','Let a Servant of Bone rise',called=feat('ritual',MC+'iron_sword'))
 goal('cheating_death','skeleton_crew',MC+'totem_of_undying','Cheating Death','Make a Pact with Death','goal',signed=feat('ritual',MC+'paper'))
 goal('the_dark_arts','heart_of_darkness',Q+'magic_circle','The Dark Arts','Do five different rituals','goal',rituals=feat('ritual',at_least=5))
-goal('master_of_the_dark_arts','the_dark_arts',MC+'wither_skeleton_skull','Master of the Dark Arts','Do all ten rituals','challenge',rituals=feat('ritual',at_least=10))
+goal('master_of_the_dark_arts','the_dark_arts',MC+'wither_skeleton_skull','Master of the Dark Arts','Do all twelve rituals','challenge',rituals=feat('ritual',at_least=12))
 goal('red_sky_at_night','the_dark_arts',MC+'red_dye','Red Sky at Night','Call a Blood Moon, and get two Souls from every monster','goal',called=feat('ritual',MC+'red_dye'))
+goal('night_of_the_living','red_sky_at_night',MC+'clock','Night of the Living','Kill 20 monsters under a Blood Moon and live until the morning','challenge',survived=feat('survive',at_least=20))
+goal('grim_reaper','soul_collector',MC+'enchanted_book','Grim Reaper','Put Soul Reaper on a weapon of your own','goal',
+    weapon={'trigger':'minecraft:inventory_changed','conditions':{'items':[{'enchantments':[{'enchantment':Q+'soul_reaper','levels':{'min':1}}]}]}})
+kill=lambda who:{'trigger':'minecraft:player_killed_entity','conditions':{'entity':{'type':Q+who}}}
+goal('rest_in_peace','soul_collector',Q+'reapers_scythe','Rest in Peace','Find a crypt, open the coffin and beat the Gravekeeper','challenge',beaten=kill('gravekeeper'))
+goal('the_last_drop','rest_in_peace',Q+'blood_chalice','The Last Drop','Find a chapel, open the coffin and beat the Blood Countess','challenge',beaten=kill('blood_countess'))
+goal('midnight_market','fair_trade',MC+'soul_lantern','Midnight Market','Buy something from the Night Trader','goal',deal=feat('deal'))
 # light
 goal('catch_the_sun','heart_of_darkness',Q+'collector','Catch the Sun','Make a Light Collector',collector=has(*collectors))
 goal('night_shift','catch_the_sun',MC+'jack_o_lantern','Night Shift',"Sneak and put a Jack o'Lantern on a Light Collector, so it works at night too",either=True,
     lantern=placed([MC+'jack_o_lantern'],-1,qs(collectors)),collector=placed(qs(collectors),1,[MC+'jack_o_lantern']))
 goal('enlightened','night_shift',Q+'collector_5','Enlightened','Make a Light Collector V','goal',collector=has('collector_5'))
 goal('the_great_work','enlightened',MC+'diamond_block','The Great Work','Let four Light Collectors V feed one Condenser','challenge',collectors=feat('feed_condenser',Q+'collector_5',4))
+goal('through_the_looking_glass','catch_the_sun',Q+'moon_lens','Through the Looking Glass','Put a lens in a Light Collector',fitted=feat('fit_lens'))
+goal('for_a_rainy_day','catch_the_sun',Q+'quint_vessel','For a Rainy Day','Make a Quint Vessel, to keep what nobody needs yet',vessel=has('quint_vessel'))
+goal('ghost_in_the_cage','heart_of_darkness',Q+'soul_collector','Ghost in the Cage','Be there when a Soul Collector catches a Soul',caught=feat('catch_soul'))
 goal('out_of_thin_air','heart_of_darkness',Q+'condenser','Out of Thin Air','Make a Condenser and let it make something',made=feat('condense'))
 goal('hands_off','out_of_thin_air',MC+'chest','Hands Off','Let a Condenser fill a chest by itself',filled=feat('fill_chest'))
 goal('diamonds_from_daylight','hands_off',MC+'diamond','Diamonds from Daylight','Let a Condenser make a diamond','goal',diamond=feat('condense',MC+'diamond'))
@@ -183,11 +220,13 @@ goal('dark_and_cozy','forbidden_reading',Q+'skull_candle','Dark and Cozy','Make 
 # title, what it does (four lines at most), and what you hear when it is done
 RITUALS={f'ritual.quinta.{k}{e}':t for k,v in {
 'dark_core':('Dark Core','Binds Souls to a Quint Core. Most machines need the Dark Core that comes out.','The Dark Core is ready'),
+'soul_reaper':('Soul Reaper','Makes a book. Put it on a weapon with an anvil, and it takes Souls like the dagger does.','The book is written'),
 'servant':('Servant of Bone','A skeleton rises and serves you. It fights at your side, and bones make it well.','Your servant has risen'),
 'pale_horse':('Pale Horse','A horse of bones, tame and with a saddle on. It even walks under water.','The pale horse has come'),
 'return':('Back from Death','Brings back the last animal of yours that died, as healthy as it ever was.','Welcome back'),
 'vampire':('The Vampire','For 20 minutes you are fast, see in the dark and drink blood. But the sun burns you.','You thirst for blood'),
 'evil_eye':('Evil Eye','For 10 minutes you see all monsters around you, even through walls.','Nothing hides from you now'),
+'whispers':('Whispers','The dead tell where others sleep. You get a map to a crypt or a chapel.','The dead have spoken'),
 'pact':('Pact with Death','When you die the next time, you keep your things and experience. Once.','Death has signed'),
 'racing_sun':('Racing Sun','The sun races across the sky: from day to night, or from night to day.','The sun obeys you'),
 'storm':('Call the Storm','Brings rain, thunder and lightning. If it rains already, the sky clears up.','The sky obeys you'),
@@ -203,6 +242,19 @@ L={
 'item.quinta.soul':'Soul',
 'item.quinta.dark_core':'Dark Core',
 'item.quinta.ritual_dagger':'Ritual Dagger',
+'item.quinta.reapers_scythe':"Reaper's Scythe",
+'item.quinta.blood_chalice':'Blood Chalice',
+'item.quinta.map_of_the_dead':'Map of the Dead',
+**{f'item.quinta.{m.lower()}_lens':m+' Lens' for m in ('Sun','Moon','Far')},
+'block.quinta.quint_vessel':'Quint Vessel',
+'block.quinta.soul_collector':'Soul Collector',
+'block.quinta.ancient_coffin':'Ancient Coffin',
+'enchantment.quinta.soul_reaper':'Soul Reaper',
+'enchantment.quinta.soul_reaper.desc':'Monsters that you kill with it leave their Soul behind.',
+'entity.quinta.night_trader':'Night Trader',
+'entity.quinta.nosferatu':'Nosferatu',
+'entity.quinta.gravekeeper':'Gravekeeper',
+'entity.quinta.blood_countess':'Blood Countess',
 'entity.quinta.servant_of_bone':'Servant of Bone',
 'effect.quinta.vampire':'Vampire',
 'effect.quinta.evil_eye':'Evil Eye',
@@ -262,8 +314,11 @@ L={
 'gui.quinta.help.condenser':'Click the middle circle with the item you want. It is made out of Quint: from Light Collectors within %s blocks, or from things you put in on the left.',
 'gui.quinta.help.alchemists_furnace':'Put things to smelt on the left. The fire burns Quint. Light Collectors within %s blocks bring it by themselves, or click the glass tube to use your own.',
 'gui.quinta.help.market_stall':'Put in what you want to sell and click the tag below it to change the price. Others buy it here with their Quint.',
+'gui.quinta.help.night_trader':'Sells things from far away for Quint. The Night Trader is gone at sunrise, and will not stay with somebody who fights.',
 'gui.quinta.help.pouch':'Extra room for your things. All your pouches of this kind open the same space, and you keep it when you die.',
-'gui.quinta.help.chest':'Lots of room for your things. Every chest has its own things in it. Condensers and furnaces next to it fill it by themselves. Click the lock to keep others out.',
+'gui.quinta.help.chest':'Lots of room for your things. Every chest has its own things in it. Condensers and furnaces next to it fill it by themselves. Click the lock to keep others out, or the button beside it to sort everything.',
+'gui.quinta.chest.sort':'Sort',
+'gui.quinta.chest.sort.tip':'Puts things of the same kind together, and makes full stacks of them.',
 'gui.quinta.chest.open':'Everybody can open this chest',
 'gui.quinta.chest.locked':'Only you can open this chest',
 'gui.quinta.chest.lock':'Click to lock it. Then nobody else can open or break it, and hoppers cannot take things out.',
@@ -282,6 +337,13 @@ L={
 'gui.quinta.collector.not_near':'None within %s blocks',
 'gui.quinta.collector.feeds':'Takes the Quint it needs by itself.',
 'gui.quinta.collector.pays':'Open it, and this Quint goes to your balance by itself.',
+'gui.quinta.collector.no_lens':'No lens',
+'gui.quinta.collector.no_lens.tip':'Use a Sun, Moon or Far Lens on the collector to put it in here.',
+'gui.quinta.collector.lens.tip':'Use the same lens on the collector to take it out.',
+'gui.quinta.weather.moonlight':'The moon shines',
+'gui.quinta.weather.moonlight.tip':'The Moon Lens makes twice as much as the sun would, and four times as much under a Blood Moon.',
+'gui.quinta.weather.moon_day':'It waits for the moon',
+'gui.quinta.weather.moon_day.tip':'By day the Moon Lens lets through only half of the light.',
 'gui.quinta.weather.sun':'Full sunlight',
 'gui.quinta.weather.sun.tip':'It cannot go any faster.',
 'gui.quinta.weather.rain':'It is raining',
@@ -360,6 +422,20 @@ L={
 'message.quinta.ritual.problem.pact_already':'You have a pact with death already.',
 'message.quinta.ritual.problem.no_sky':'This only works in the Overworld.',
 'message.quinta.ritual.problem.moon_already':'The next night is going to be red already.',
+'message.quinta.ritual.problem.no_places':'There are no crypts or chapels in this world.',
+'message.quinta.whispers.silent':'The dead are silent. There is nothing left to find around here.',
+'message.quinta.chalice.empty':'It takes a Soul to fill the chalice',
+'message.quinta.coffin.empty':'The coffin is empty, until a Blood Moon fills it again',
+'message.quinta.coffin.peaceful':'You hear somebody breathe in there. In this peaceful world they stay asleep.',
+'message.quinta.lens.out':'You take out the lens',
+'message.quinta.vessel':'%s of %s Quint. Sneak and right-click to take it.',
+'message.quinta.soul_collector.waits':'It waits for a monster to die within %s blocks',
+'message.quinta.soul_collector.no_quint':'It needs Quint. A Light Collector or a Quint Vessel nearby can bring it.',
+'message.quinta.trader.comes':'You hear a bell. Somebody walks around with a lantern',
+'message.quinta.trader.gone':'The Night Trader does not like that',
+'message.quinta.red_moon.omen':'The moon looks strange tonight...',
+'message.quinta.red_moon.midnight':'Midnight. Something hunts you',
+'message.quinta.red_moon.survived':'You lived through the Blood Moon. Monsters killed: %s, reward: %s Quint.',
 'message.quinta.red_moon.rises':'The Blood Moon rises',
 'message.quinta.red_moon.sets':'The Blood Moon is gone',
 'message.quinta.red_moon.awake':'You cannot sleep under a Blood Moon',
@@ -394,6 +470,14 @@ L={
 'tooltip.quinta.soul':'Monsters leave it behind when you kill them with a Ritual Dagger',
 'tooltip.quinta.dark_core':'Made in a ritual at a Magic Circle',
 'tooltip.quinta.ritual_dagger':'Monsters killed with it leave their Soul behind',
+'tooltip.quinta.reapers_scythe':'Slow and wide. Takes the Souls of all it kills',
+'tooltip.quinta.blood_chalice':'Drink a Soul from it to get four hearts back',
+'tooltip.quinta.sun_lens':'Twice as much Quint in full sunlight',
+'tooltip.quinta.moon_lens':'Works at night: twice as much as in the sun',
+'tooltip.quinta.far_lens':'The collector reaches twice as far',
+'tooltip.quinta.lens':'Use it on a Light Collector to put it in',
+'tooltip.quinta.quint_vessel':'Keeps the Quint that nobody needs yet',
+'tooltip.quinta.soul_collector':'Catches some of the Souls of monsters that die nearby',
 'tooltip.quinta.magic_circle':'Use it to do a ritual. Candles have to burn around it',
 'tooltip.quinta.mending_charm':'Slowly repairs what you carry',
 'tooltip.quinta.mending_charm.awake':'Awake. Use it to put it to sleep',
@@ -458,7 +542,7 @@ L={
 'black_magic':'Black Magic',
 'black_magic.text':'Monsters that you kill with a Ritual Dagger leave their Soul behind. Every ritual takes some.',
 'souls':'Souls',
-'souls.take.lead':'Take:','souls.take':'kill a monster with the dagger in your hand. Not with arrows.',
+'souls.take.lead':'Take:','souls.take':'kill a monster with the dagger in your hand. Other weapons need Soul Reaper.',
 'souls.more.lead':'More:','souls.more':'strong monsters have two. Looting and a Blood Moon help too.',
 'magic_circle':'Magic Circle',
 'magic_circle.text':'Put it on the floor and right-click it to choose a ritual.',
@@ -468,7 +552,7 @@ L={
 'doing.offerings.lead':'Offerings:','doing.offerings':'carry the five things with you. It takes one of each.',
 'doing.stay.lead':'Stay:','doing.stay':'it takes eight seconds. Do not walk away.',
 'doing.fail.lead':'Failed:','doing.fail':'you get back everything but your blood.',
-'ten_rituals':'Ten Rituals',
+'rituals':'Twelve Rituals',
 'what_it_takes':'What It Takes',
 'ritual.candles':'%s candles','ritual.hearts':'%s hearts',
 'dark_core':'Dark Core',
@@ -478,6 +562,38 @@ L={
 'servant.sit.lead':'Sits:','servant.sit':'when you right-click it, until you do it again.',
 'servant.arm.lead':'Wears:','servant.arm':'the weapon and armor you give it. Sneak with an empty hand to take all of it back.',
 'servant.heal.lead':'Heals:','servant.heal':'when you give it a bone.',
+'the_dead':'The Dead',
+'the_dead.where.lead':'Where:','the_dead.where':'crypts and chapels stand in forests, plains and swamps.',
+'the_dead.map.lead':'Map:','the_dead.map':'Whispers, a ritual, leads you there. The Night Trader sells one too.',
+'the_dead.coffin.lead':'Coffin:','the_dead.coffin':'open it only when you are ready to fight.',
+'the_dead.again.lead':'Again:','the_dead.again':'a Blood Moon fills the coffins again.',
+'soul_reapers':'Soul Reapers',
+'soul_reapers.book.lead':'Book:','soul_reapers.book':'a ritual makes a book. Put it on a sword, axe, bow, crossbow or trident with an anvil.',
+'soul_reapers.levels.lead':'Levels:','soul_reapers.levels':'I takes half of the Souls, II takes all, and III often finds one more.',
+'soul_reapers.bows.lead':'More:','soul_reapers.bows':'two of the same level make the next one.',
+'gravekeeper':'Gravekeeper',
+'gravekeeper.fight.lead':'Fight:','gravekeeper.fight':'stay out of the ring of fire, and break the line of his chain.',
+'gravekeeper.scythe.lead':'Scythe:','gravekeeper.scythe':'hits wide and takes all Souls.',
+'countess':'Blood Countess',
+'countess.fight.lead':'Fight:','countess.fight':'every bite makes her well. Look behind you, and leave the pools of blood.',
+'countess.chalice.lead':'Chalice:','countess.chalice':'turns a Soul into four hearts.',
+'blood_moon':'Blood Moon',
+'blood_moon.when.lead':'When:','blood_moon.when':'after the ritual, or now and then at full moon.',
+'blood_moon.monsters.lead':'Monsters:','blood_moon.monsters':'more and stronger, with two Souls each.',
+'blood_moon.midnight.lead':'Midnight:','blood_moon.midnight':'Nosferatu come for you. They climb walls.',
+'blood_moon.morning.lead':'Morning:','blood_moon.morning':'live until then, and every kill pays Quint.',
+'night_trader':'Night Trader',
+'night_trader.when.lead':'When:','night_trader.when':'some nights you hear a bell. Look for a blue lantern.',
+'night_trader.sells.lead':'Sells:','night_trader.sells':'maps, Souls, and things from far away.',
+'night_trader.manners.lead':'Manners:','night_trader.manners':'one blow, and you will not see them again that night.',
+'lenses':'Lenses',
+'sun_lens.text':'Twice as much Quint in full sunlight.',
+'moon_lens.text':'Works at night, twice as fast as in the sun. By day only half.',
+'far_lens.text':'The collector reaches twice as far.',
+'lenses.use':'Use it on a collector.',
+'keeping':'Keeping It',
+'quint_vessel.text':'Keeps up to %s Quint, and shares it around itself at night or further away.',
+'soul_collector.text':'Catches 1 in 4 Souls of what dies within %s blocks, for %s Quint each.',
 'light_collectors':'Light Collectors',
 'taking':'Taking Quint',
 'taking.look.lead':'Look:','taking.look':'right-click a collector to see how much light and Quint it has.',
@@ -534,7 +650,8 @@ L={
 'pocket.safe':'You keep what is inside when you die.',
 'pocket.nested':'A pouch does not fit in a pouch.',
 'chests':'Chests',
-'chests.text':'A lot of room in one block. Every chest has its own things in it.',
+'chests.text':'Lots of room in a block.',
+'chests.sort':'The button beside the lock sorts everything.',
 'lock':'Lock and Key',
 'lock.turn.lead':'Lock:','lock.turn':'click the padlock. Then nobody else can open or break it.',
 'lock.hoppers.lead':'Hoppers:','lock.hoppers':'can fill a locked chest, but not empty it.',
@@ -562,5 +679,5 @@ w('assets/quinta/lang/en_us',L)
 def missing_texts(java):
     """Every text that the code asks for must exist."""
     src=''.join(open(os.path.join(r,n),encoding='utf-8').read() for r,_,fs in os.walk(java) for n in fs)
-    used=set(re.findall(r'"((?:gui|guide|message|tooltip|itemGroup|block|item)\.quinta[\w.]*)"',src)); used={k for k in used if not k.endswith('.')}|{f'gui.quinta.weather.{w}{t}' for w in 'sun rain low night shade lamps covered'.split() for t in('','.tip')}|{'ritual.quinta.'+r.lower()+e for r in re.findall(r'^    ([A-Z_]+)\(\d+, [\d_]+, \d, \d',src,re.M) for e in('','.text','.done')}|{'message.quinta.ritual.problem.'+p.strip().lower() for p in re.search(r'        NONE, ([A-Z_, ]+);',src).group(1).split(',')}|{'tooltip.quinta.'+n for n in re.findall(r'"(\w+)",\s*\(\) -> new TaleItem',src)}|{'gui.quinta.help.'+h for h in re.findall(r'addHelp\([^"]*"(\w+)"',src)}
+    used=set(re.findall(r'"((?:gui|guide|message|tooltip|itemGroup|block|item)\.quinta[\w.]*)"',src)); used={k for k in used if not k.endswith('.')}|{f'gui.quinta.weather.{w}{t}' for w in 'sun rain low night shade lamps covered moonlight moon_day'.split() for t in('','.tip')}|{'ritual.quinta.'+r.lower()+e for r in re.findall(r'^    ([A-Z_]+)\(\d+, [\d_]+, \d, \d',src,re.M) for e in('','.text','.done')}|{'message.quinta.ritual.problem.'+p.strip().lower() for p in re.search(r'        NONE, ([A-Z_, ]+);',src).group(1).split(',')}|{'tooltip.quinta.'+n for n in re.findall(r'"(\w+)",\s*\(\) -> new TaleItem',src)}|{'gui.quinta.help.'+h for h in re.findall(r'addHelp\([^"]*"(\w+)"',src)}
     return sorted(used-set(L))

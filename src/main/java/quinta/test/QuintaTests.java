@@ -126,20 +126,22 @@ public class QuintaTests {
     /** Starting with nothing but the game's own overworld items, everything of ours must be within reach. */
     @GameTest(template = EMPTY)
     public static void everythingIsMadeFromTheOverworld(GameTestHelper h) {
-        Set<Item> reachable = new HashSet<>(Set.of(Items.DIAMOND, Items.REDSTONE, Items.STONE, Items.DEEPSLATE, Items.SMOOTH_STONE,
+        Set<Item> reachable = new HashSet<>(Set.of(Items.DIAMOND, Items.EMERALD, Items.REDSTONE, Items.STONE, Items.DEEPSLATE, Items.SMOOTH_STONE,
                 Items.OAK_PLANKS, Items.CRAFTING_TABLE, Items.IRON_INGOT, Items.GOLD_INGOT, Items.COPPER_INGOT, Items.LAPIS_LAZULI,
                 Items.HOPPER, Items.CHEST, Items.GLASS, Items.FURNACE, Items.LEATHER, Items.STRING, Items.BOOK,
                 Items.COPPER_BLOCK, Items.IRON_BLOCK, Items.GOLD_BLOCK, Items.DIAMOND_BLOCK, Items.EMERALD_BLOCK,
                 Items.BRICKS, Items.ANVIL, Items.IRON_NUGGET, Items.GOLD_NUGGET, Items.CANDLE, Items.RED_WOOL, Items.WHITE_WOOL,
                 Items.GUNPOWDER, Items.BONE, Items.ROTTEN_FLESH, Items.SPIDER_EYE, Items.WHEAT, Items.CARROT, Items.POTATO, Items.BEETROOT,
                 Items.DARK_OAK_PLANKS, Items.PAPER, Items.BONE_BLOCK, Items.BONE_MEAL, Items.INK_SAC, Items.GLASS_BOTTLE,
-                Items.RED_DYE, Items.GREEN_DYE, Items.BLACK_WOOL, Items.LEVER));
+                Items.RED_DYE, Items.GREEN_DYE, Items.BLACK_WOOL, Items.LEVER, Items.IRON_BARS, Items.POLISHED_DEEPSLATE, Items.AMETHYST_BLOCK, Items.ENDER_PEARL));
+        // Those who sleep in the crypts and chapels of the overworld have these.
+        reachable.addAll(Set.of(Quinta.SCYTHE.get(), Quinta.CHALICE.get()));
         // For the rituals. Endermen and monsters that leave souls are at home in the overworld too.
         Set<Item> offered = Set.of(Items.OBSIDIAN, Items.BONE, Items.ROTTEN_FLESH, Items.SPIDER_EYE, Items.IRON_SWORD, Items.IRON_HELMET,
                 Items.BONE_BLOCK, Items.STRING, Items.LEATHER, Items.SADDLE, Items.HAY_BLOCK, Items.GOLDEN_CARROT, Items.GOLDEN_APPLE, Items.LEAD,
                 Items.CLOCK, Items.POPPY, Items.GLASS_BOTTLE, Items.REDSTONE, Items.ENDER_PEARL, Items.SPYGLASS, Items.GLOW_INK_SAC, Items.PAPER,
                 Items.FEATHER, Items.INK_SAC, Items.GOLD_INGOT, Items.CHAIN, Items.SUNFLOWER, Items.GLASS, Items.LIGHTNING_ROD, Items.LILY_PAD,
-                Items.KELP, Items.RED_DYE, Items.GUNPOWDER);
+                Items.KELP, Items.RED_DYE, Items.GUNPOWDER, Items.BOOK, Items.IRON_HOE, Items.AMETHYST_SHARD, Items.LAPIS_LAZULI, Items.COMPASS);
         for (Ritual ritual : Ritual.values()) for (Item item : ritual.offerings()) {
             check(offered.contains(item) || item == Quinta.CORE.get(), ritual + " takes " + item);
         }

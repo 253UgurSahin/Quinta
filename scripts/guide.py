@@ -7,7 +7,7 @@ from folders import text_file
 W,H=300,224
 X0,Y0,X1,Y1=4,4,295,181            # the cover
 LEFT,RIGHT,PAGE_W,PAGE_Y,PAGE_H=10,151,139,7,170
-HOLES,HOLE_X,HOLE_Y=11,48,195       # the chapters in the wood
+HOLES,HOLE_X,HOLE_Y=12,39,195       # the chapters in the wood
 FLAMES=[(11,180),(29,188),(262,178)]
 def panel():
     a=menus.table(W,H)

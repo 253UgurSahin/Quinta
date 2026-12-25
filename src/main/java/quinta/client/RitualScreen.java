@@ -53,7 +53,7 @@ public class RitualScreen extends GrimoireScreen<RitualMenu> {
     }
 
     private static Sprite need(int index) {
-        return Sprite.magic(164 + index * 10, 264, 9, 9);
+        return Sprite.magic(200 + index * 10, 264, 9, 9);
     }
 
     private static Sprite icon(Ritual ritual) {
@@ -61,11 +61,11 @@ public class RitualScreen extends GrimoireScreen<RitualMenu> {
     }
 
     private static int iconX(Ritual ritual) {
-        return 28 + ritual.ordinal() % 5 * 23;
+        return 24 + ritual.ordinal() % 6 * 20;
     }
 
     private static int iconY(Ritual ritual) {
-        return 42 + ritual.ordinal() / 5 * 21;
+        return 42 + ritual.ordinal() / 6 * 21;
     }
 
     private static int pointX(int point) {

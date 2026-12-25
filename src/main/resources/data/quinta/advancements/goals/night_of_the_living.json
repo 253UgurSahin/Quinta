@@ -1,0 +1,26 @@
+{
+  "parent": "quinta:goals/red_sky_at_night",
+  "display": {
+    "icon": {
+      "item": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancements.quinta.night_of_the_living.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.night_of_the_living.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "survived": {
+      "trigger": "quinta:survive",
+      "conditions": {
+        "at_least": 20
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

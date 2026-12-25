@@ -37,15 +37,17 @@ import java.util.function.Supplier;
  * and candles that burn around the circle. The order here is the order in the menu.
  */
 public enum Ritual {
-    DARK_CORE(10, 10_000, 3, 4, Quinta.CORE, () -> Items.OBSIDIAN, () -> Items.BONE, () -> Items.ROTTEN_FLESH, () -> Items.SPIDER_EYE) {
+    DARK_CORE(5, 3_000, 2, 3, Quinta.CORE, () -> Items.OBSIDIAN, () -> Items.BONE, () -> Items.ROTTEN_FLESH, () -> Items.SPIDER_EYE) {
         @Override
         void perform(ServerLevel level, BlockPos pos, ServerPlayer player, List<ItemStack> offerings) {
-            ItemEntity core = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, new ItemStack(Quinta.DARK_CORE.get()), 0, 0, 0);
-            // It hangs above the circle until somebody takes it.
-            core.setNoGravity(true);
-            core.setUnlimitedLifetime();
-            core.setGlowingTag(true);
-            level.addFreshEntity(core);
+            hang(level, pos, new ItemStack(Quinta.DARK_CORE.get()));
+        }
+    },
+    /** A book for an anvil, with the first level of what the Ritual Dagger can do. */
+    SOUL_REAPER(10, 5_000, 3, 4, () -> Items.BOOK, () -> Items.IRON_HOE, () -> Items.AMETHYST_SHARD, () -> Items.BONE, () -> Items.LAPIS_LAZULI) {
+        @Override
+        void perform(ServerLevel level, BlockPos pos, ServerPlayer player, List<ItemStack> offerings) {
+            hang(level, pos, SoulReaper.book(1));
         }
     },
     /** The servant takes up the sword and the helmet that were offered. */
@@ -90,6 +92,20 @@ public enum Ritual {
         @Override
         void perform(ServerLevel level, BlockPos pos, ServerPlayer player, List<ItemStack> offerings) {
             player.addEffect(new MobEffectInstance(Quinta.EVIL_EYE.get(), 20 * 60 * 10, 0, false, false, true));
+        }
+    },
+    /** The dead know where the others lie. */
+    WHISPERS(5, 3_000, 1, 3, () -> Items.COMPASS, () -> Items.PAPER, () -> Items.BONE, () -> Items.FEATHER, () -> Items.SPIDER_EYE) {
+        @Override
+        Problem problem(ServerLevel level, Player player) {
+            return !Skies.hasSun(level) ? Problem.NO_SKY : Haunted.exist(level) ? Problem.NONE : Problem.NO_PLACES;
+        }
+
+        @Override
+        void perform(ServerLevel level, BlockPos pos, ServerPlayer player, List<ItemStack> offerings) {
+            ItemStack map = Haunted.map(level, pos);
+            if (map.isEmpty()) player.displayClientMessage(Component.translatable("message.quinta.whispers.silent"), true);
+            else hang(level, pos, map);
         }
     },
     PACT(15, 20_000, 5, 6, () -> Items.PAPER, () -> Items.FEATHER, () -> Items.INK_SAC, () -> Items.GOLD_INGOT, () -> Items.CHAIN) {
@@ -146,7 +162,7 @@ public enum Ritual {
 
     /** Why a ritual cannot be done now, apart from things the player does not have. */
     public enum Problem {
-        NONE, OFF, NO_PET, PACT_ALREADY, NO_SKY, MOON_ALREADY;
+        NONE, OFF, NO_PET, PACT_ALREADY, NO_SKY, MOON_ALREADY, NO_PLACES;
 
         public String id() {
             return name().toLowerCase(Locale.ROOT);
@@ -203,6 +219,15 @@ public enum Ritual {
     }
 
     // ---- what several rituals do ----
+
+    /** Something that hangs above the circle until somebody takes it. */
+    private static void hang(ServerLevel level, BlockPos pos, ItemStack stack) {
+        ItemEntity item = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, stack, 0, 0, 0);
+        item.setNoGravity(true);
+        item.setUnlimitedLifetime();
+        item.setGlowingTag(true);
+        level.addFreshEntity(item);
+    }
 
     /** Puts somebody on the circle, with their face to the player. */
     private static void appear(ServerLevel level, BlockPos pos, Player player, Entity somebody) {

@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/fair_trade",
+  "display": {
+    "icon": {
+      "item": "minecraft:soul_lantern"
+    },
+    "title": {
+      "translate": "advancements.quinta.midnight_market.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.midnight_market.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "deal": {
+      "trigger": "quinta:deal"
+    }
+  }
+}

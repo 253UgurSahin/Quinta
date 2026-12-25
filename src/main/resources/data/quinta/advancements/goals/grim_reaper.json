@@ -1,0 +1,34 @@
+{
+  "parent": "quinta:goals/soul_collector",
+  "display": {
+    "icon": {
+      "item": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancements.quinta.grim_reaper.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.grim_reaper.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "weapon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "enchantments": [
+              {
+                "enchantment": "quinta:soul_reaper",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -35,7 +35,7 @@ abstract class GrimoireScreen<T extends AbstractContainerMenu> extends AbstractC
     private static final ResourceLocation GOTHIC = Quinta.id("gothic"), INITIALS = Quinta.id("initials");
     /** Light around a hollow that the mouse is on. */
     static final Sprite HALO = new Sprite(84, 232, 26, 26);
-    /** A round shadow over something that cannot be had now. */
+    /** Fades something that cannot be had now. */
     static final Sprite SHADE = new Sprite(148, 232, 16, 16);
     /** A scroll for a short hint. */
     static final Sprite BANNER = new Sprite(168, 232, 118, 17);

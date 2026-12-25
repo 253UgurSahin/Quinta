@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import quinta.ClientWallet;
 import quinta.CollectorMenu;
+import quinta.Lens;
 import quinta.Settings;
 import quinta.Values;
 
@@ -20,8 +21,8 @@ import java.util.Locale;
 /** A dial with a lamp for every level of light, and in the middle the basin with the Quint. Below lies what uses it. */
 public class CollectorScreen extends GrimoireScreen<CollectorMenu> {
     private static final int DIAL_X = 62, DIAL_Y = 82, LAMPS = 15, TEXT_X = 112;
-    private static final int TAKE_X = 111, TAKE_Y = 94, USER_X = 50, USER_Y = 163;
-    private static final double USER_STEP = 22.5;
+    private static final int TAKE_X = 111, TAKE_Y = 94, USER_X = 45, USER_Y = 163, LENS_X = 180, LENS_Y = 20;
+    private static final double USER_STEP = 18.4;
     private static final Sprite QUINT = Sprite.magic(0, 24, 46, 46), LAMP = Sprite.magic(68, 0, 5, 5);
     private static final Sprite BUTTON = Sprite.magic(80, 0, 104, 19), BRIGHT_BUTTON = Sprite.magic(80, 19, 104, 19);
 
@@ -31,6 +32,7 @@ public class CollectorScreen extends GrimoireScreen<CollectorMenu> {
         addHelp(192, 12, "collector", menu.block());
         spots.add(new Spot(DIAL_X - 24, DIAL_Y - 24, 48, 48, this::basin, null));
         spots.add(new Spot(DIAL_X - 37, DIAL_Y - 37, 74, 74, this::light, null));
+        spots.add(new Spot(LENS_X - 9, LENS_Y - 9, 18, 18, this::lens, null));
         spots.add(new Spot(TEXT_X, 73, 101, 12, this::light, null));
         spots.add(new Spot(TAKE_X, TAKE_Y, BUTTON.width(), BUTTON.height(), this::balance, this::take));
         List<Block> users = CollectorMenu.users();
@@ -53,6 +55,15 @@ public class CollectorScreen extends GrimoireScreen<CollectorMenu> {
                 gray(isFull() ? "gui.quinta.collector.full.tip" : "gui.quinta.collector.basin"));
     }
 
+    private List<Component> lens() {
+        if (menu.lens() == Lens.NONE) return List.of(Component.translatable("gui.quinta.collector.no_lens"), gray("gui.quinta.collector.no_lens.tip"));
+        return List.of(menu.lens().item().getDescription(), gray("tooltip.quinta." + menu.lens().itemName()), gray("gui.quinta.collector.lens.tip"));
+    }
+
+    private int range() {
+        return Settings.collectorRange() * (menu.lens() == Lens.FAR ? 2 : 1);
+    }
+
     private List<Component> light() {
         return List.of(Component.translatable("gui.quinta.collector.light", menu.light()),
                 gray("gui.quinta.weather." + weather() + ".tip"));
@@ -67,8 +78,8 @@ public class CollectorScreen extends GrimoireScreen<CollectorMenu> {
         List<Component> lines = new ArrayList<>();
         lines.add(block.getName());
         int count = menu.count(user);
-        lines.add(count > 0 ? gray("gui.quinta.collector.near", count, Settings.collectorRange())
-                : Component.translatable("gui.quinta.collector.not_near", Settings.collectorRange()).withStyle(ChatFormatting.RED));
+        lines.add(count > 0 ? gray("gui.quinta.collector.near", count, range())
+                : Component.translatable("gui.quinta.collector.not_near", range()).withStyle(ChatFormatting.RED));
         lines.add(gray(user < CollectorMenu.FED ? "gui.quinta.collector.feeds" : "gui.quinta.collector.pays"));
         return lines;
     }
@@ -98,6 +109,7 @@ public class CollectorScreen extends GrimoireScreen<CollectorMenu> {
             double angle = Math.toRadians(-133 + i * 19);
             draw(g, LAMP, (int) Math.floor(DIAL_X + 32.5 * Math.sin(angle)) - 2, (int) Math.floor(DIAL_Y - 32.5 * Math.cos(angle)) - 2);
         }
+        if (menu.lens() != Lens.NONE) g.renderItem(new ItemStack(menu.lens().item()), leftPos + LENS_X - 8, topPos + LENS_Y - 8);
         boolean over = menu.stored() > 0 && isHovering(TAKE_X, TAKE_Y, BUTTON.width(), BUTTON.height(), mouseX, mouseY);
         draw(g, over ? BRIGHT_BUTTON : BUTTON, TAKE_X, TAKE_Y);
         List<Block> users = CollectorMenu.users();
@@ -115,7 +127,7 @@ public class CollectorScreen extends GrimoireScreen<CollectorMenu> {
         super.renderLabels(g, mouseX, mouseY);
         g.drawString(font, gothic(Component.translatable("gui.quinta.amount", number(menu.stored(), 62))), TEXT_X, 42, INK, false);
         g.drawString(font, gothic(Component.translatable("gui.quinta.per_second", number(menu.rate(), 40))), TEXT_X, 55, INK, false);
-        boolean good = !isFull() && menu.weather() == CollectorMenu.Weather.SUN;
+        boolean good = !isFull() && (menu.weather() == CollectorMenu.Weather.SUN || menu.weather() == CollectorMenu.Weather.MOONLIGHT);
         g.drawString(font, gothic(Component.translatable(isFull() ? "gui.quinta.collector.full" : "gui.quinta.weather." + weather())),
                 TEXT_X, 76, good ? INK : RED, false);
         drawCentered(g, gothic(Component.translatable("gui.quinta.collector.take")), TAKE_X + BUTTON.width() / 2, TAKE_Y + 5,

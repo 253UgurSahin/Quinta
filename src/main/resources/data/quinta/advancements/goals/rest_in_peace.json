@@ -1,0 +1,28 @@
+{
+  "parent": "quinta:goals/soul_collector",
+  "display": {
+    "icon": {
+      "item": "quinta:reapers_scythe"
+    },
+    "title": {
+      "translate": "advancements.quinta.rest_in_peace.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.rest_in_peace.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "beaten": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "quinta:gravekeeper"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

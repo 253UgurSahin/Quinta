@@ -78,6 +78,37 @@ public class CofferTests {
         h.succeed();
     }
 
+    /** Stacks of the same thing become one, nothing gets lost, and things that differ stay apart. Guests can do it too. */
+    @GameTest(template = EMPTY)
+    public static void sortButtonPutsThingsTogether(GameTestHelper h) {
+        ServerPlayer owner = player(h), guest = player(h);
+        for (Coffer kind : Coffer.values()) {
+            BlockPos pos = new BlockPos(0, 2, kind.ordinal());
+            CofferBlockEntity chest = chest(h, pos, kind, owner);
+            ItemStack named = new ItemStack(Items.STONE, 5);
+            named.setHoverName(Component.literal("Pebble"));
+            ItemStack worn = new ItemStack(Items.IRON_SWORD);
+            worn.setDamageValue(7);
+            ItemStack[] mess = {new ItemStack(Items.APPLE, 40), new ItemStack(Items.STONE, 20), ItemStack.EMPTY, new ItemStack(Items.APPLE, 40),
+                    new ItemStack(Items.ENDER_PEARL, 10), named, new ItemStack(Items.IRON_SWORD), worn, new ItemStack(Items.STONE, 30), new ItemStack(Items.ENDER_PEARL, 10)};
+            for (int i = 0; i < mess.length; i++) chest.setItem(kind.slots() - 1 - i * 3, mess[i]);
+            CofferMenu menu = open(h, pos, guest);
+            menu.setCarried(new ItemStack(Items.APPLE, 3));
+            check(menu.clickMenuButton(guest, CofferMenu.SORT), "cannot be sorted: " + kind);
+            List<String> found = java.util.stream.IntStream.range(0, kind.slots()).mapToObj(chest::getItem).filter(stack -> !stack.isEmpty())
+                    .map(stack -> stack.getCount() + " " + stack.getItem() + (stack.hasCustomHoverName() ? " named" : "") + (stack.isDamaged() ? " worn" : "")).toList();
+            check(found.size() == 8 && !chest.getItem(7).isEmpty(), "not at the front of " + kind + ": " + found);
+            for (String stack : List.of("50 stone", "5 stone named", "64 apple", "16 apple", "16 ender_pearl", "4 ender_pearl", "1 iron_sword", "1 iron_sword worn")) {
+                same(1, found.stream().filter(stack::equals).count(), stack + " in " + kind + " with " + found);
+            }
+            check(found.indexOf("16 apple") == found.indexOf("64 apple") + 1, "apples apart: " + found);
+            same(3, menu.getCarried().getCount(), "apples in the hand");
+            menu.setCarried(ItemStack.EMPTY);
+            guest.closeContainer();
+        }
+        h.succeed();
+    }
+
     /** Whoever breaks it finds everything on the ground, once. */
     @GameTest(template = EMPTY)
     public static void brokenChestDropsEverything(GameTestHelper h) {

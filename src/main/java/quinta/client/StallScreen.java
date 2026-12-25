@@ -32,7 +32,8 @@ public class StallScreen extends GrimoireScreen<StallMenu> {
     public StallScreen(StallMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, new Sprite(232, 512, 232, 234));
         titleLabelY = 8;
-        addHelp(207, 150, "market_stall", Quinta.STALL.get());
+        if (menu.isOnTheRoad()) addHelp(207, 150, "night_trader", Quinta.SOUL.get());
+        else addHelp(207, 150, "market_stall", Quinta.STALL.get());
     }
 
     @Override
@@ -82,7 +83,7 @@ public class StallScreen extends GrimoireScreen<StallMenu> {
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         super.renderBg(g, partialTick, mouseX, mouseY);
         drawFlame(g, 12, 170);
-        if (!menu.isMine()) draw(g, BOARD, BOARD_X, BOARD_Y);
+        if (!menu.isMine() && !menu.isOnTheRoad()) draw(g, BOARD, BOARD_X, BOARD_Y);
         if (writing >= 0) draw(g, FIELD, tagX(menu.getSlot(writing)), tagY(menu.getSlot(writing)));
     }
 
@@ -103,7 +104,7 @@ public class StallScreen extends GrimoireScreen<StallMenu> {
                 STRIP_X + 4, STRIP_Y + 2, DIM);
         Component amount = number(menu.isMine() ? menu.earned() : ClientWallet.balance(), 58);
         g.drawString(font, amount, STRIP_X + 110 - font.width(amount), STRIP_Y + 2, GOLD);
-        if (!menu.isMine()) drawOwner(g);
+        if (!menu.isMine() && !menu.isOnTheRoad()) drawOwner(g);
     }
 
     /** A long name gets smaller letters, so that it stays on the board. */
@@ -145,7 +146,7 @@ public class StallScreen extends GrimoireScreen<StallMenu> {
         } else if (isHovering(STRIP_X, STRIP_Y, 114, 13, mouseX, mouseY)) {
             if (menu.isMine()) explain(g, "gui.quinta.stall.earned.tip", mouseX, mouseY);
             else g.renderTooltip(font, Component.translatable("gui.quinta.amount", Values.format(ClientWallet.balance())), mouseX, mouseY);
-        } else if (!menu.isMine() && isHovering(BOARD_X, BOARD_Y, BOARD.width(), BOARD.height(), mouseX, mouseY)) {
+        } else if (!menu.isMine() && !menu.isOnTheRoad() && isHovering(BOARD_X, BOARD_Y, BOARD.width(), BOARD.height(), mouseX, mouseY)) {
             g.renderTooltip(font, Component.translatable("gui.quinta.stall.owner", menu.ownerName()), mouseX, mouseY);
         } else {
             super.renderTooltip(g, mouseX, mouseY);

@@ -114,16 +114,16 @@ public class RitualTests {
     /** It takes what it says, and only the Quint at the end. */
     @GameTest(template = EMPTY, timeoutTicks = 2000)
     public static void ritualMakesADarkCore(GameTestHelper h) {
-        MagicCircleBlockEntity circle = circle(h, 3);
+        MagicCircleBlockEntity circle = circle(h, Ritual.DARK_CORE.candles - 1);
         Ritual ritual = Ritual.DARK_CORE;
         ServerPlayer p = magician(h, ritual);
         p.getInventory().add(new ItemStack(Quinta.SOUL.get(), 2));
         Wallet.of(p).add(p, 7);
         RitualMenu menu = open(h, p);
-        same(3, menu.candles(), "candles");
+        same(ritual.candles - 1, menu.candles(), "candles");
         check(!menu.canBegin(ritual, Wallet.of(p).balance()) && !menu.clickMenuButton(p, ritual.ordinal()), "it begins with too few candles");
         same(ritual.souls + 2, p.getInventory().countItem(Quinta.SOUL.get()), "souls after a false start");
-        h.setBlock(CORNERS[3], Quinta.CANDLES.get().defaultBlockState().setValue(BlockStateProperties.LIT, true));
+        h.setBlock(CORNERS[ritual.candles - 1], Quinta.CANDLES.get().defaultBlockState().setValue(BlockStateProperties.LIT, true));
         begin(h, p, ritual);
         same(2, p.getInventory().countItem(Quinta.SOUL.get()), "souls that are left");
         for (Item item : ritual.offerings()) same(0, p.getInventory().countItem(item), item + " that is left");
@@ -155,7 +155,7 @@ public class RitualTests {
 
     @GameTest(template = EMPTY, timeoutTicks = 2000)
     public static void ritualFailsWhenACandleGoesOut(GameTestHelper h) {
-        MagicCircleBlockEntity circle = circle(h, 4);
+        MagicCircleBlockEntity circle = circle(h, Ritual.DARK_CORE.candles);
         ServerPlayer p = magician(h, Ritual.DARK_CORE);
         begin(h, p, Ritual.DARK_CORE);
         start(h).thenIdle(30).thenExecute(() -> {
@@ -164,15 +164,15 @@ public class RitualTests {
         }).thenIdle(10).thenExecute(() -> {
             check(circle.ritual() == null, "it goes on without a candle");
             check(!h.getBlockState(POS).getValue(MagicCircleBlock.LIT), "the circle still glows");
-            everythingIsBack(h, Ritual.DARK_CORE, 10_000, p);
-            check(p.getHealth() <= 14.5, "the blood came back too: " + p.getHealth());
+            everythingIsBack(h, Ritual.DARK_CORE, Ritual.DARK_CORE.quint, p);
+            check(p.getHealth() <= 20 - 2 * Ritual.DARK_CORE.hearts + 0.5, "the blood came back too: " + p.getHealth());
             leave(h, p);
         }).thenSucceed();
     }
 
     @GameTest(template = EMPTY, timeoutTicks = 2000)
     public static void ritualFailsWithoutThePlayer(GameTestHelper h) {
-        MagicCircleBlockEntity circle = circle(h, 4);
+        MagicCircleBlockEntity circle = circle(h, Ritual.DARK_CORE.candles);
         ServerPlayer p = magician(h, Ritual.DARK_CORE);
         begin(h, p, Ritual.DARK_CORE);
         start(h).thenIdle(20).thenExecute(() -> {
@@ -180,7 +180,7 @@ public class RitualTests {
             p.setPos(p.getX(), p.getY() + 12, p.getZ());
         }).thenIdle(5).thenExecute(() -> {
             check(circle.ritual() == null, "it goes on without the player");
-            everythingIsBack(h, Ritual.DARK_CORE, 10_000, p);
+            everythingIsBack(h, Ritual.DARK_CORE, Ritual.DARK_CORE.quint, p);
             leave(h, p);
         }).thenSucceed();
     }
@@ -188,24 +188,24 @@ public class RitualTests {
     /** Whoever spends the Quint in the meantime gets the rest back. */
     @GameTest(template = EMPTY, timeoutTicks = 2000)
     public static void ritualFailsWithoutQuint(GameTestHelper h) {
-        MagicCircleBlockEntity circle = circle(h, 4);
+        MagicCircleBlockEntity circle = circle(h, Ritual.DARK_CORE.candles);
         ServerPlayer p = magician(h, Ritual.DARK_CORE);
         begin(h, p, Ritual.DARK_CORE);
-        Wallet.of(p).set(p, 9_999);
+        Wallet.of(p).set(p, Ritual.DARK_CORE.quint - 1);
         start(h).thenIdle(MagicCircleBlockEntity.LENGTH + 5).thenExecute(() -> {
             check(circle.ritual() == null, "it goes on");
-            everythingIsBack(h, Ritual.DARK_CORE, 9_999, p);
+            everythingIsBack(h, Ritual.DARK_CORE, Ritual.DARK_CORE.quint - 1, p);
             leave(h, p);
         }).thenSucceed();
     }
 
     @GameTest(template = EMPTY, timeoutTicks = 2000)
     public static void breakingTheCircleGivesEverythingBack(GameTestHelper h) {
-        circle(h, 4);
+        circle(h, Ritual.DARK_CORE.candles);
         ServerPlayer p = magician(h, Ritual.DARK_CORE);
         begin(h, p, Ritual.DARK_CORE);
         start(h).thenIdle(10).thenExecute(() -> h.getLevel().destroyBlock(h.absolutePos(POS), true)).thenExecute(() -> {
-            everythingIsBack(h, Ritual.DARK_CORE, 10_000, p);
+            everythingIsBack(h, Ritual.DARK_CORE, Ritual.DARK_CORE.quint, p);
             same(1, lies(h, Quinta.CIRCLE.get().asItem()), "circles on the floor");
             leave(h, p);
         }).thenSucceed();
@@ -214,7 +214,7 @@ public class RitualTests {
     /** The world is closed and opened again in the middle of a ritual. */
     @GameTest(template = EMPTY, timeoutTicks = 2000)
     public static void closingTheWorldGivesEverythingBack(GameTestHelper h) {
-        MagicCircleBlockEntity circle = circle(h, 4);
+        MagicCircleBlockEntity circle = circle(h, Ritual.DARK_CORE.candles);
         ServerPlayer p = magician(h, Ritual.DARK_CORE);
         begin(h, p, Ritual.DARK_CORE);
         start(h).thenIdle(10).thenExecute(() -> {
@@ -222,11 +222,11 @@ public class RitualTests {
             h.getLevel().removeBlockEntity(h.absolutePos(POS));
             h.getLevel().setBlockEntity(BlockEntity.loadStatic(h.absolutePos(POS), h.getBlockState(POS), saved));
         }).thenIdle(5).thenExecute(() -> {
-            everythingIsBack(h, Ritual.DARK_CORE, 10_000, p);
+            everythingIsBack(h, Ritual.DARK_CORE, Ritual.DARK_CORE.quint, p);
             check(!h.getBlockState(POS).getValue(MagicCircleBlock.LIT), "the circle still glows");
             check(((MagicCircleBlockEntity) h.getBlockEntity(POS)).ritual() == null, "it goes on");
             leave(h, p);
-        }).thenIdle(10).thenExecute(() -> same(10, lies(h, Quinta.SOUL.get()), "souls a little later")).thenSucceed();
+        }).thenIdle(10).thenExecute(() -> same(Ritual.DARK_CORE.souls, lies(h, Quinta.SOUL.get()), "souls a little later")).thenSucceed();
     }
 
     /** Too weak, too poor, or in creative mode. */
@@ -236,13 +236,13 @@ public class RitualTests {
         ServerPlayer p = magician(h, Ritual.DARK_CORE);
         RitualMenu menu = open(h, p);
         same(8, menu.candles(), "candles");
-        for (Ritual ritual : Ritual.values()) check(menu.canBegin(ritual, 10_000) == (ritual == Ritual.DARK_CORE), ritual + " with the things for a Dark Core");
-        p.setHealth(6);
+        for (Ritual ritual : Ritual.values()) check(menu.canBegin(ritual, Ritual.DARK_CORE.quint) == (ritual == Ritual.DARK_CORE), ritual + " with the things for a Dark Core");
+        p.setHealth(2 * Ritual.DARK_CORE.hearts);
         check(!menu.clickMenuButton(p, 0), "it kills the player");
-        p.setHealth(7);
-        Wallet.of(p).set(p, 9_999);
+        p.setHealth(2 * Ritual.DARK_CORE.hearts + 1);
+        Wallet.of(p).set(p, Ritual.DARK_CORE.quint - 1);
         check(!menu.clickMenuButton(p, 0), "it is too cheap");
-        check(!menu.clickMenuButton(p, -1) && !menu.clickMenuButton(p, 10), "there is an eleventh ritual");
+        check(!menu.clickMenuButton(p, -1) && !menu.clickMenuButton(p, Ritual.values().length), "there is one ritual too many");
         Wallet.of(p).set(p, 0);
         p.getInventory().clearContent();
         p.setGameMode(GameType.CREATIVE);

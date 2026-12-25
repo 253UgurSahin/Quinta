@@ -37,6 +37,8 @@ public final class Settings {
     private static final ForgeConfigSpec.ConfigValue<List<? extends String>> PRICES, RITUALS_OFF;
     private static final ForgeConfigSpec.BooleanValue GAMES_ON;
     private static final ForgeConfigSpec.IntValue HIGHEST_BET;
+    private static final ForgeConfigSpec.IntValue VESSEL_ROOM, SOUL_PRICE;
+    private static final ForgeConfigSpec.IntValue MOON_PERCENT, MOON_STRENGTH, MOON_BOUNTY, TRADER_PERCENT;
     static final ForgeConfigSpec SPEC;
 
     static {
@@ -57,6 +59,14 @@ public final class Settings {
                         && number.longValue() >= 0 && number.longValue() <= MOST));
         COLLECTOR_RANGE = file.comment("They work together with everything that uses Quint within this many blocks.",
                 "With 1 that is only what stands next to them.").defineInRange("range", 16, 1, 64);
+        file.pop();
+
+        file.push("quint_vessel");
+        VESSEL_ROOM = file.comment("How much Quint fits in a Quint Vessel.").defineInRange("room", 1_000_000, 1000, MOST);
+        file.pop();
+
+        file.push("soul_collector");
+        SOUL_PRICE = file.comment("What it costs to catch one Soul, in Quint.").defineInRange("quint_per_soul", 250, 0, MOST);
         file.pop();
 
         file.push("ward_candle");
@@ -92,6 +102,19 @@ public final class Settings {
                 "Example: rituals_off = [\"blood_moon\", \"storm\"]").defineListAllowEmpty("rituals_off", List.of(), name -> name instanceof String);
         file.pop();
 
+        file.push("blood_moon");
+        MOON_PERCENT = file.comment("How often a full moon turns red by itself, in percent. A full moon comes once in eight nights. With 0 it takes a ritual.")
+                .defineInRange("by_itself_percent", 25, 0, 100);
+        MOON_STRENGTH = file.comment("How much more health and damage monsters have that appear under it, in percent.")
+                .defineInRange("stronger_percent", 30, 0, 1000);
+        MOON_BOUNTY = file.comment("Quint for every monster you killed, when you live until sunrise. It counts up to a hundred of them.")
+                .defineInRange("quint_per_monster", 100, 0, 1_000_000);
+        file.pop();
+
+        file.push("night_trader");
+        TRADER_PERCENT = file.comment("How often the Night Trader visits a player, in percent of all nights.").defineInRange("nights_percent", 20, 0, 100);
+        file.pop();
+
         file.push("games_of_chance");
         GAMES_ON = file.comment("Whether the Roulette Table and the One-Armed Skeleton work. They only play for Quint.").define("on", true);
         HIGHEST_BET = file.comment("The most Quint somebody can bet at once.").defineInRange("highest_bet", 100_000, 100, MOST);
@@ -117,7 +140,7 @@ public final class Settings {
         Map<ForgeConfigSpec.ConfigValue<?>, Object> values = new HashMap<>();
         for (var setting : List.of(PRICES, COLLECTORS, RITUALS_OFF, GAMES_ON)) values.put(setting, settings.get(setting.getPath()));
         for (var setting : List.of(COLLECTOR_RANGE, WARD_RANGE, WARD_PER_MINUTE, HARVEST_RANGE, HARVEST_SECONDS, HARVEST_PERCENT, FURNACE_PERCENT,
-                MENDING_POINTS, MENDING_PERCENT, HIGHEST_BET)) {
+                MENDING_POINTS, MENDING_PERCENT, HIGHEST_BET, VESSEL_ROOM, SOUL_PRICE, MOON_PERCENT, MOON_STRENGTH, MOON_BOUNTY, TRADER_PERCENT)) {
             values.put(setting, settings.<Number>get(setting.getPath()).intValue());
         }
         values.put(FURNACE_SECONDS, settings.<Number>get(FURNACE_SECONDS.getPath()).doubleValue());
@@ -137,6 +160,31 @@ public final class Settings {
     /** How far collectors and blocks that use Quint can be apart. */
     public static int collectorRange() {
         return get(COLLECTOR_RANGE);
+    }
+
+    static long vesselRoom() {
+        return get(VESSEL_ROOM);
+    }
+
+    static long soulPrice() {
+        return get(SOUL_PRICE);
+    }
+
+    /** How often a full moon turns red by itself. */
+    static int redMoonPercent() {
+        return get(MOON_PERCENT);
+    }
+
+    static int redMoonStrength() {
+        return get(MOON_STRENGTH);
+    }
+
+    static int redMoonBounty() {
+        return get(MOON_BOUNTY);
+    }
+
+    static int traderPercent() {
+        return get(TRADER_PERCENT);
     }
 
     public static int wardRange() {

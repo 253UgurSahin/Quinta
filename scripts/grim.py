@@ -78,7 +78,9 @@ class Pen:
                 if ch!='.' and ch!=' ': s.dot(x+i,y+j,t)
 BRONZE=[c('4a3316'),c('7a5726'),c('ab7f38'),c('d8ae5a'),c('f4dc98')]
 IRON=[c('17181b'),c('2a2c31'),c('43464d'),c('62666f'),c('8b909a')]
-def medallion(a,cx,cy,r,metal=BRONZE,fill=(c('1c130c'),c('33251a'),c('43321f'))):
+# Light, because most things in the game are dark or brown: on this nearly all of them stand out.
+HOLLOW=(c('ab9468'),c('d9c79c'),c('e6d8b2'))
+def medallion(a,cx,cy,r,metal=BRONZE,fill=HOLLOW):
     """A round hollow with a metal rim, lit from the top left. cx,cy lies between pixels."""
     for y in range(math.floor(cy-r)-1,math.ceil(cy+r)+1):
         for x in range(math.floor(cx-r)-1,math.ceil(cx+r)+1):

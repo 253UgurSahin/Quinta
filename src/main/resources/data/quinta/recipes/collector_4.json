@@ -2,22 +2,25 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "BDB",
+    "MBM",
     "DLD",
-    "BKB"
+    "MKM"
   ],
   "key": {
+    "M": {
+      "item": "minecraft:diamond"
+    },
     "B": {
       "item": "minecraft:diamond_block"
     },
     "D": {
       "item": "quinta:dark_core"
     },
-    "L": {
-      "item": "quinta:collector_3"
-    },
     "K": {
       "item": "quinta:quint_core"
+    },
+    "L": {
+      "item": "quinta:collector_3"
     }
   },
   "result": {

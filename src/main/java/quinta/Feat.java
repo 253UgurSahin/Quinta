@@ -57,8 +57,17 @@ public final class Feat extends SimpleCriterionTrigger<Feat.Wanted> {
     /** Playing a game of chance to the end. The item is the game, and the number is how many times the bet came back. */
     public static final Feat GAMBLE = new Feat("gamble");
 
+    /** Buying this many of an item from the Night Trader. */
+    public static final Feat DEAL = new Feat("deal");
+    /** Living through a whole Blood Moon. The number is how many monsters this player killed. */
+    public static final Feat SURVIVE = new Feat("survive");
+    /** Putting this lens in a Light Collector. */
+    public static final Feat FIT_LENS = new Feat("fit_lens");
+    /** Being there when a Soul Collector catches this many souls at once. */
+    public static final Feat CATCH_SOUL = new Feat("catch_soul");
+
     private static final List<Feat> ALL = List.of(SELL, BUY, OWN_QUINT, KNOW_ITEMS, SHIFT_BLOCKS, CONDENSE, FILL_CHEST,
-            FEED_CONDENSER, LIGHT_CANDLE, GROW_CROP, SMELT, MEND, LOCK_CHEST, OFFER, RITUAL, GAMBLE);
+            FEED_CONDENSER, LIGHT_CANDLE, GROW_CROP, SMELT, MEND, LOCK_CHEST, OFFER, RITUAL, GAMBLE, DEAL, SURVIVE, FIT_LENS, CATCH_SOUL);
 
     private final ResourceLocation id;
 

@@ -119,17 +119,22 @@ import menus, pouch, letters
 H=menus.H+6; TAG=(12,3,132,23)
 def width(kind): return {9:232,11:240,13:276}[KINDS[kind][0]]
 def places(kind):
-    """Where the hollows, the inventory, the candle and the lock are."""
-    n,r=KINDS[kind][:2]; w=width(kind); return dict(slots=(w//2-9*n,30+(108-18*r)//2),inventory=w//2-81,candle=w//2-107,lock=(w-54,4))
+    """Where the hollows, the inventory, the candle and the buttons are."""
+    n,r=KINDS[kind][:2]; w=width(kind); return dict(slots=(w//2-9*n,30+(108-18*r)//2),inventory=w//2-81,candle=w//2-107,lock=(w-54,4),sort=(w-79,4))
 PADLOCK=["...oooo...","..oHMMDo..",".oHo..oDo.",".oMo..oDo.","oooooooooo","oHMMMMMMDo","oMMMooMMDo","oMMMooMMDo","oMMMMoMMDo","oDDDDDDDDo",".oooooooo."]
 OPEN=["...oooo...","..oHMMDo..",".oHo..oDo.",".oMo...o..",".oMo......","oooooooooo","oHMMMMMMDo","oMMMooMMDo","oMMMooMMDo","oMMMMoMMDo","oDDDDDDDDo",".oooooooo."]
 def lock(kind,shut,hover):
     """The round button that locks and unlocks the chest."""
-    m=METAL[KINDS[kind][2]]; a=Art(23,23); fill=(c('0d0907'),c('17100b'),c('21180f')) if not hover else (c('24170c'),c('3a2613'),c('4a311a'))
-    medallion(a,11.5,11.5,10.4,[lum(q,1.15) for q in m] if hover else m,fill)
-    rows=PADLOCK if shut else OPEN
     k={'o':c('0a0604'),'H':c('f4dc98'),'M':c('d8a63e'),'D':c('8a5c1c')} if not shut else {'o':c('0a0604'),'H':c('ff9a80'),'M':c('c9281c'),'D':c('7c1712')}
-    a.paste(7,11-len(rows)//2,rows,k); return a
+    return button(kind,hover,PADLOCK if shut else OPEN,k)
+SORT=["HHHHHHHHHH","MMMMMMMMMM","","HHHHHHH...","MMMMMMM...","","HHHH......","MMMM......"]
+def button(kind,hover,rows,k):
+    """A round button on the lid."""
+    m=METAL[KINDS[kind][2]]; a=Art(23,23); fill=(c('0d0907'),c('17100b'),c('21180f')) if not hover else (c('24170c'),c('3a2613'),c('4a311a'))
+    medallion(a,11.5,11.5,10.4,[lum(q,1.15) for q in m] if hover else m,fill); a.paste(12-(len(rows[0])+1)//2,11-len(rows)//2,rows,k); return a
+def sort(kind,hover):
+    """The round button that puts everything in order."""
+    return button(kind,hover,SORT,{'H':c('f4dc98'),'M':c('d8a63e')})
 def panel(kind):
     cols,n,metal,sign,wood,cloth=KINDS[kind]; pal=[c(p) for p in wood]; lin=[c(p) for p in cloth]; m=METAL[metal]
     W=width(kind); at=places(kind); x0,y0=at['slots']; w,h=18*cols,18*n; a=menus.table(W,H)
@@ -212,6 +217,7 @@ def sheet():
     for i,k in enumerate(KINDS):
         big.paste(panel(k).image(),SHEET_AT[k])
         for j,(shut,hover) in enumerate(((False,False),(True,False),(False,True),(True,True))): big.paste(lock(k,shut,hover).image(),(276+j*23,234+i*23))
+        for j in(0,1): big.paste(sort(k,j==1).image(),(276+(4+j)*23,234+i*23))
     return big
 def export(root):
     """Writes the textures, the models, the blockstates and the sheet of the menus."""
@@ -247,7 +253,7 @@ if __name__=='__main__':
             for q,p in enumerate(row):
                 if p=='#': im.putpixel((20+q,8+j),(240,196,92,255))
         letters.write(lambda X,Y:im.putpixel((X,Y),(33,19,11,255)),39,11,name[1:])
-        im.alpha_composite(lock(k,i%2==1,i==2).image(),at['lock'])
+        im.alpha_composite(lock(k,i%2==1,i==2).image(),at['lock']); im.alpha_composite(sort(k,i==1).image(),at['sort'])
         for q,(it,cnt) in enumerate((('iron_ingot',64),('oak_log',12),('coal',30),('ender_pearl',9),('bread',5),('diamond',3))): item(im,it,at['slots'][0]+1+q*18,at['slots'][1]+1,cnt)
         out.paste(im,((0,236,0,236,472)[i],(0,0,238,238,238)[i]))
     save_preview(out.resize((out.width*2,out.height*2),0),'chest_menus')

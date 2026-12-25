@@ -19,10 +19,10 @@ import java.util.List;
 public class CollectorMenu extends AbstractContainerMenu {
     /** For clickMenuButton. */
     public static final int TAKE = 0;
-    private static final int STORED = 0, RATE = 4, LIGHT = 8, WEATHER = 9, COUNTS = 10;
+    private static final int STORED = 0, RATE = 4, LIGHT = 8, WEATHER = 9, LENS = 10, COUNTS = 11;
 
     /** What decides on the light. */
-    public enum Weather { SUN, RAIN, LOW, NIGHT, SHADE, LAMPS, COVERED }
+    public enum Weather { SUN, RAIN, LOW, NIGHT, SHADE, LAMPS, COVERED, MOONLIGHT, MOON_DAY }
 
     private final CollectorBlockEntity collector;
     private final CollectorBlock block;
@@ -50,11 +50,11 @@ public class CollectorMenu extends AbstractContainerMenu {
     /** The blocks that run on Quint from collectors, and then the blocks where it goes to the balance of the owner. */
     public static List<Block> users() {
         return List.of(Quinta.CONDENSER.get(), Quinta.SMELTER.get(), Quinta.WARD_CANDLE.get(), Quinta.HARVEST_CANDLE.get(),
-                Quinta.TABLE.get(), Quinta.CIRCLE.get(), Quinta.ROULETTE.get(), Quinta.SKELETON.get());
+                Quinta.VESSEL.get(), Quinta.SOUL_COLLECTOR.get(), Quinta.TABLE.get(), Quinta.CIRCLE.get(), Quinta.ROULETTE.get(), Quinta.SKELETON.get());
     }
 
     /** How many of those run on it directly. */
-    public static final int FED = 4;
+    public static final int FED = 6;
 
     private void look() {
         if (collector == null) return;
@@ -64,7 +64,8 @@ public class CollectorMenu extends AbstractContainerMenu {
         LongData.put(data, RATE, block.rate(level, pos));
         data.set(LIGHT, block.light(level, pos));
         data.set(WEATHER, weather(level, pos).ordinal());
-        int[] counts = Nearby.count(level, pos, users());
+        data.set(LENS, collector.lens().ordinal());
+        int[] counts = Nearby.count(level, pos, users(), collector.lens().range());
         for (int i = 0; i < counts.length; i++) data.set(COUNTS + i, counts[i]);
     }
 
@@ -72,6 +73,7 @@ public class CollectorMenu extends AbstractContainerMenu {
         int light = block.light(level, pos);
         if (block.isClosed(level, pos)) return light > 0 ? Weather.LAMPS : Weather.COVERED;
         int sky = level.getBrightness(LightLayer.SKY, pos.above());
+        if (sky == 15 && collector.lens() == Lens.MOON) return block.isMoonUp(level) ? Weather.MOONLIGHT : Weather.MOON_DAY;
         if (light > 0 && level.getBrightness(LightLayer.BLOCK, pos.above()) == light) return Weather.LAMPS;
         if (sky < 15) return Weather.SHADE;
         if (level.getSkyDarken() == 0) return Weather.SUN;
@@ -114,6 +116,11 @@ public class CollectorMenu extends AbstractContainerMenu {
 
     public Weather weather() {
         return Weather.values()[Math.min(Weather.values().length - 1, data.get(WEATHER))];
+    }
+
+    /** What lies in the basin. */
+    public Lens lens() {
+        return Lens.values()[Math.min(Lens.values().length - 1, data.get(LENS))];
     }
 
     /** How many there are nearby of one of the users(). */

@@ -131,7 +131,7 @@ abstract class MachineBlockEntity extends BlockEntity implements MenuProvider, T
     int collectors() {
         if (level.getGameTime() - lookedAt >= 20 || lookedAt > level.getGameTime()) {
             lookedAt = level.getGameTime();
-            collectors = Nearby.find(level, worldPosition, CollectorBlockEntity.class).size();
+            collectors = Nearby.collectors(level, worldPosition).size();
         }
         return collectors;
     }

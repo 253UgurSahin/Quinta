@@ -11,19 +11,24 @@ import quinta.Quinta;
 
 import java.util.List;
 
-/** An open chest, seen from above, with its name on a label and its lock on the lid. */
+/** An open chest, seen from above, with its name on a label, and a lock and a button to sort it on the lid. */
 public class CofferScreen extends GrimoireScreen<CofferMenu> {
     private static final ResourceLocation CHESTS = Quinta.id("textures/gui/chests.png");
-    private static final int LOCK = 23, LOCK_Y = 4;
+    private static final int BUTTON = 23, BUTTON_Y = 4;
 
-    private final int lockX;
+    private final int lockX, sortX;
 
     public CofferScreen(CofferMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, panel(menu.kind()));
         titleLabelY = 8;
         lockX = imageWidth - 54;
+        sortX = imageWidth - 79;
         addHelp(imageWidth / 2 + 91, 150, "chest", Quinta.COFFERS.get(menu.kind()).get());
-        spots.add(new Spot(lockX, LOCK_Y, LOCK, LOCK, this::lock, this::turnKey));
+        spots.add(new Spot(lockX, BUTTON_Y, BUTTON, BUTTON, this::lock, () -> {
+            if (menu.isMine()) press(CofferMenu.TURN_KEY);
+        }));
+        spots.add(new Spot(sortX, BUTTON_Y, BUTTON, BUTTON, () -> List.of(Component.translatable("gui.quinta.chest.sort"),
+                gray("gui.quinta.chest.sort.tip")), () -> press(CofferMenu.SORT)));
     }
 
     private static Sprite panel(Coffer kind) {
@@ -47,16 +52,23 @@ public class CofferScreen extends GrimoireScreen<CofferMenu> {
         return Component.translatable(key, parts).withStyle(ChatFormatting.GRAY);
     }
 
-    private void turnKey() {
-        if (menu.isMine()) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, CofferMenu.TURN_KEY);
+    private void press(int button) {
+        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, button);
     }
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         super.renderBg(g, partialTick, mouseX, mouseY);
         drawFlame(g, imageWidth / 2 - 104, 170);
-        boolean over = menu.isMine() && isHovering(lockX, LOCK_Y, LOCK, LOCK, mouseX, mouseY);
-        draw(g, new Sprite(CHESTS, 276 + ((menu.isLocked() ? 1 : 0) + (over ? 2 : 0)) * LOCK, 234 + menu.kind().ordinal() * LOCK, LOCK, LOCK),
-                lockX, LOCK_Y);
+        drawButton(g, lockX, (menu.isLocked() ? 1 : 0) + (menu.isMine() && isOver(lockX, mouseX, mouseY) ? 2 : 0));
+        drawButton(g, sortX, isOver(sortX, mouseX, mouseY) ? 5 : 4);
+    }
+
+    private boolean isOver(int x, int mouseX, int mouseY) {
+        return isHovering(x, BUTTON_Y, BUTTON, BUTTON, mouseX, mouseY);
+    }
+
+    private void drawButton(GuiGraphics g, int x, int look) {
+        draw(g, new Sprite(CHESTS, 276 + look * BUTTON, 234 + menu.kind().ordinal() * BUTTON, BUTTON, BUTTON), x, BUTTON_Y);
     }
 }

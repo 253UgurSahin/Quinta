@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.UUID;
 
 /** What one player sells to the others, for the Quint they have. What it earns waits here until the owner comes by. */
-public class StallBlockEntity extends BlockEntity {
+public class StallBlockEntity extends BlockEntity implements Shop {
     public static final int SLOTS = 12;
     /** So many of the goods lie on the counter. */
     public static final int SHOWN = 6;
@@ -84,7 +84,8 @@ public class StallBlockEntity extends BlockEntity {
         });
     }
 
-    long price(int slot) {
+    @Override
+    public long price(int slot) {
         return prices[slot];
     }
 
@@ -114,20 +115,22 @@ public class StallBlockEntity extends BlockEntity {
 
     // ---- the customers ----
 
-    int revision() {
+    @Override
+    public int revision() {
         return revision;
     }
 
-    /** Sells one, or as much of a stack as there is, the player can pay for and carry. */
-    void sell(StallMenu menu, ServerPlayer buyer, int slot, boolean wholeStack) {
-        ItemStack stack = goods.getStackInSlot(slot);
+    @Override
+    public boolean isOpenTo(Player player) {
+        return !isRemoved() && worldPosition.closerToCenterThan(player.position(), 8);
+    }
+
+    @Override
+    public void sell(StallMenu menu, ServerPlayer buyer, int slot, boolean wholeStack) {
         long price = prices[slot];
-        Wallet wallet = Wallet.of(buyer);
-        if (stack.isEmpty() || price <= 0 || wallet.balance() < price) return;
-        int wanted = (int) Math.min(wholeStack ? stack.getCount() : 1, wallet.balance() / price);
-        Component name = stack.getHoverName();
-        int sold = ExchangeMenu.give(menu, buyer, stack.copyWithCount(wanted), wholeStack);
-        if (sold == 0 || !wallet.spend(buyer, price * sold)) return;
+        Component name = goods.getStackInSlot(slot).getHoverName();
+        int sold = Shop.buy(menu, buyer, goods.getStackInSlot(slot), price, wholeStack);
+        if (sold == 0) return;
         selling = true;
         goods.extractItem(slot, sold, false);
         selling = false;
@@ -140,6 +143,7 @@ public class StallBlockEntity extends BlockEntity {
         }
     }
 
+    @Override
     public ItemStackHandler goods() {
         return goods;
     }

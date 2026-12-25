@@ -464,6 +464,8 @@ def export(root):
     states['exchange_table']={f'facing={d}':turn('exchange_table',y) for d,y in SIDE}
     states['condenser']={f'facing={d},lit={str(l).lower()}':turn('condenser'+('_lit' if l else ''),y) for d,y in SIDE for l in(False,True)}
     for n,v in states.items(): write('blockstates/'+n,{'variants':v}); write('models/item/'+n,{'parent':B+n})
+    # a collector can have a lens in it, which night.py paints
+    for n in names: write('blockstates/'+n,{'multipart':[{'apply':turn(n,0)}]+[{'when':{'lens':k},'apply':turn(k+'_lens_in_place',0)} for k in('sun','moon','far')]})
     for n in 'quintium_ingot quint_core shifting_stone'.split(): write('models/item/'+n,{'parent':'minecraft:item/generated','textures':{'layer0':'quinta:item/'+n}})
 if __name__=='__main__':
     from preview import render

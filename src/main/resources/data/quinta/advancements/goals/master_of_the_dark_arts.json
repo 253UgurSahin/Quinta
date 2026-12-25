@@ -16,7 +16,7 @@
     "rituals": {
       "trigger": "quinta:ritual",
       "conditions": {
-        "at_least": 10
+        "at_least": 12
       }
     }
   },

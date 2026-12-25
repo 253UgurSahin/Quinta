@@ -154,7 +154,7 @@ public class ExchangeScreen extends GrimoireScreen<ExchangeMenu> {
             if (offer == null) break;
             int x = PLACES[place][0], y = PLACES[place][1];
             drawItem(g, offer.item, x, y);
-            // Items the player cannot pay for right now lie in the dark.
+            // Items the player cannot pay for right now are faded.
             if (offer.value > ClientWallet.balance()) draw(g, SHADE, x - 8, y - 8, 300);
         }
         if (offers.isEmpty()) draw(g, BANNER, CENTER_X - 59, CENTER_Y + 17);

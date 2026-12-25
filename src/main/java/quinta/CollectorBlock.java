@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,12 +16,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.BooleanOp;
@@ -36,12 +41,20 @@ public class CollectorBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Shapes.or(box(0, 0, 0, 16, 2, 16), box(1, 2, 1, 15, 11, 15),
             Shapes.join(box(0, 11, 0, 16, 16, 16), box(2, 14.5, 2, 14, 16, 14), BooleanOp.ONLY_FIRST));
 
+    public static final EnumProperty<Lens> LENS = EnumProperty.create("lens", Lens.class);
+
     /** From 0 for the first to 4 for the best. */
     private final int level;
 
     public CollectorBlock(Properties properties, int level) {
         super(properties);
         this.level = level;
+        registerDefaultState(defaultBlockState().setValue(LENS, Lens.NONE));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(LENS);
     }
 
     /** Quint per second in full light. */
@@ -68,7 +81,18 @@ public class CollectorBlock extends BaseEntityBlock {
 
     /** Quint per second with the light that now falls into the basin. */
     public long rate(Level level, BlockPos pos) {
-        return rate(light(level, pos));
+        int light = light(level, pos);
+        Lens lens = level.getBlockState(pos).hasProperty(LENS) ? level.getBlockState(pos).getValue(LENS) : Lens.NONE;
+        if ((lens == Lens.SUN || lens == Lens.MOON) && !isClosed(level, pos) && level.getBrightness(LightLayer.SKY, pos.above()) == 15) {
+            if (lens == Lens.SUN && level.getSkyDarken() == 0) return rate(light) * 2;
+            if (lens == Lens.MOON) return isMoonUp(level) ? rate(15) * (Skies.isRed(level) ? 4 : 2) : rate(light) / 2;
+        }
+        return rate(light);
+    }
+
+    /** The moon is up as long as the sun is not. */
+    boolean isMoonUp(Level level) {
+        return Mth.cos(level.getSunAngle(1)) < -0.25;
     }
 
     /** Quint per second at a light level of 0 to 15. */
@@ -121,6 +145,10 @@ public class CollectorBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
                                  BlockHitResult hit) {
+        if (player.getItemInHand(hand).getItem() instanceof LensItem lens && player.getAbilities().mayBuild) {
+            if (!level.isClientSide) fit(state, level, pos, player, hand, lens.lens);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof CollectorBlockEntity collector) {
             if (!player.isSecondaryUseActive()) {
                 NetworkHooks.openScreen((ServerPlayer) player, collector, pos);
@@ -139,6 +167,29 @@ public class CollectorBlock extends BaseEntityBlock {
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Puts a lens in and gives back the one that was there. The same one again only comes out. */
+    private static void fit(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, Lens lens) {
+        Lens old = state.getValue(LENS);
+        boolean out = old == lens;
+        ItemStack held = player.getItemInHand(hand), fitted = held.copyWithCount(1);
+        level.setBlockAndUpdate(pos, state.setValue(LENS, out ? Lens.NONE : lens));
+        if (!out && !player.getAbilities().instabuild) held.shrink(1);
+        if (old != Lens.NONE && !player.getAbilities().instabuild) {
+            ItemStack back = new ItemStack(old.item());
+            if (!player.getInventory().add(back)) player.drop(back, false);
+        }
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 1, out ? 0.7f : 1.1f);
+        player.displayClientMessage(Component.translatable(out ? "message.quinta.lens.out" : "tooltip.quinta." + lens.itemName()), true);
+        if (!out) Feat.FIT_LENS.done(player, fitted, 1);
+    }
+
+    /** The lens is not part of the block, so it falls out by itself. */
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock()) && state.getValue(LENS) != Lens.NONE) popResource(level, pos, new ItemStack(state.getValue(LENS).item()));
+        super.onRemove(state, level, pos, newState, moved);
     }
 
     /** Breaking the collector pays out what was still in it. */

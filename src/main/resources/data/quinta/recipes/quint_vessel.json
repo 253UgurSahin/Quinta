@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GKG",
+    "G G",
+    "QDQ"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "K": {
+      "item": "quinta:quint_core"
+    },
+    "Q": {
+      "item": "quinta:quintium_block"
+    },
+    "D": {
+      "item": "quinta:dark_core"
+    }
+  },
+  "result": {
+    "item": "quinta:quint_vessel"
+  }
+}

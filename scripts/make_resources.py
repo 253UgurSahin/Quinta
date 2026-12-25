@@ -8,10 +8,10 @@ import importlib, json, os, shutil, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from folders import JAVA, RESOURCES, text_file
 
-PAINTERS = ('menus', 'magic', 'ritual', 'games', 'blocks', 'more', 'chest', 'guide', 'pouch', 'goals', 'dark', 'portable', 'logo')
+PAINTERS = ('menus', 'magic', 'ritual', 'games', 'blocks', 'more', 'chest', 'guide', 'pouch', 'goals', 'dark', 'night', 'haunted', 'portable', 'logo')
 # these folders are emptied, so that nothing old stays behind
 GENERATED = ('assets/quinta/blockstates', 'assets/quinta/font', 'assets/quinta/lang', 'assets/quinta/models', 'assets/quinta/textures',
-             'data/forge', 'data/minecraft', 'data/quinta/advancements', 'data/quinta/loot_tables', 'data/quinta/recipes', 'data/quinta/tags')
+             'data/forge', 'data/minecraft', 'data/quinta/advancements', 'data/quinta/loot_tables', 'data/quinta/recipes', 'data/quinta/tags', 'data/quinta/worldgen')
 
 
 def paint(name, assets):

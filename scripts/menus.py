@@ -176,7 +176,7 @@ def halo(r):
         return GOLD,.30
     return soft(n,n,f)
 def round_shade(r):
-    n=int(r+1)*2; m=n/2; return soft(n,n,lambda x,y:(c('1c130c'),.62) if math.hypot(x+.5-m,y+.5-m)<=r else None)
+    n=int(r+1)*2; m=n/2; return soft(n,n,lambda x,y:(HOLLOW[1],.45) if math.hypot(x+.5-m,y+.5-m)<=r else None)
 def banner(w=118,h=17):
     """A parchment speech scroll with folded, notched ends."""
     a=Art(w,h)
@@ -218,7 +218,7 @@ def sheet():
     return big
 def export(root):
     sheet().save(root+'textures/gui/menus.png')
-    for name,glyphs,order,cw,ch,cols,ascent in (('gothic',letters.LETTERS,letters.ORDER,11,11,16,8),('initials',letters.INITIALS,'ECDGIBFLPQSAMWHKTOR',13,13,6,7)):
+    for name,glyphs,order,cw,ch,cols,ascent in (('gothic',letters.LETTERS,letters.ORDER,11,11,16,8),('initials',letters.INITIALS,'ECDGIBFLPQSAMWHKTORN',13,13,6,7)):
         im,chars=letters.sheet(glyphs,order,cw,ch,cols); im.save(root+f'textures/font/{name}.png')
         json.dump({'providers':[{'type':'bitmap','file':f'quinta:font/{name}.png','ascent':ascent,'height':ch,'chars':chars},{'type':'reference','id':'minecraft:default'}]},text_file(root+f'font/{name}.json'),indent=2)
 if __name__=='__main__':

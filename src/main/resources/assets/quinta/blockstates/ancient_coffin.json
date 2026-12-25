@@ -1,0 +1,124 @@
+{
+ "variants": {
+  "facing=north,main=false,open=false,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin"
+  },
+  "facing=north,main=true,open=false,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin"
+  },
+  "facing=east,main=false,open=false,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin",
+   "y": 90
+  },
+  "facing=east,main=true,open=false,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin",
+   "y": 90
+  },
+  "facing=south,main=false,open=false,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin",
+   "y": 180
+  },
+  "facing=south,main=true,open=false,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin",
+   "y": 180
+  },
+  "facing=west,main=false,open=false,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin",
+   "y": 270
+  },
+  "facing=west,main=true,open=false,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin",
+   "y": 270
+  },
+  "facing=north,main=false,open=true,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin_open"
+  },
+  "facing=north,main=true,open=true,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin_open"
+  },
+  "facing=east,main=false,open=true,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin_open",
+   "y": 90
+  },
+  "facing=east,main=true,open=true,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin_open",
+   "y": 90
+  },
+  "facing=south,main=false,open=true,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin_open",
+   "y": 180
+  },
+  "facing=south,main=true,open=true,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin_open",
+   "y": 180
+  },
+  "facing=west,main=false,open=true,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin_open",
+   "y": 270
+  },
+  "facing=west,main=true,open=true,sleeper=gravekeeper": {
+   "model": "quinta:block/gravekeeper_coffin_open",
+   "y": 270
+  },
+  "facing=north,main=false,open=false,sleeper=countess": {
+   "model": "quinta:block/countess_coffin"
+  },
+  "facing=north,main=true,open=false,sleeper=countess": {
+   "model": "quinta:block/countess_coffin"
+  },
+  "facing=east,main=false,open=false,sleeper=countess": {
+   "model": "quinta:block/countess_coffin",
+   "y": 90
+  },
+  "facing=east,main=true,open=false,sleeper=countess": {
+   "model": "quinta:block/countess_coffin",
+   "y": 90
+  },
+  "facing=south,main=false,open=false,sleeper=countess": {
+   "model": "quinta:block/countess_coffin",
+   "y": 180
+  },
+  "facing=south,main=true,open=false,sleeper=countess": {
+   "model": "quinta:block/countess_coffin",
+   "y": 180
+  },
+  "facing=west,main=false,open=false,sleeper=countess": {
+   "model": "quinta:block/countess_coffin",
+   "y": 270
+  },
+  "facing=west,main=true,open=false,sleeper=countess": {
+   "model": "quinta:block/countess_coffin",
+   "y": 270
+  },
+  "facing=north,main=false,open=true,sleeper=countess": {
+   "model": "quinta:block/countess_coffin_open"
+  },
+  "facing=north,main=true,open=true,sleeper=countess": {
+   "model": "quinta:block/countess_coffin_open"
+  },
+  "facing=east,main=false,open=true,sleeper=countess": {
+   "model": "quinta:block/countess_coffin_open",
+   "y": 90
+  },
+  "facing=east,main=true,open=true,sleeper=countess": {
+   "model": "quinta:block/countess_coffin_open",
+   "y": 90
+  },
+  "facing=south,main=false,open=true,sleeper=countess": {
+   "model": "quinta:block/countess_coffin_open",
+   "y": 180
+  },
+  "facing=south,main=true,open=true,sleeper=countess": {
+   "model": "quinta:block/countess_coffin_open",
+   "y": 180
+  },
+  "facing=west,main=false,open=true,sleeper=countess": {
+   "model": "quinta:block/countess_coffin_open",
+   "y": 270
+  },
+  "facing=west,main=true,open=true,sleeper=countess": {
+   "model": "quinta:block/countess_coffin_open",
+   "y": 270
+  }
+ }
+}

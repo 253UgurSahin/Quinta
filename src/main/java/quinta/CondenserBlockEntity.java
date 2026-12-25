@@ -65,7 +65,7 @@ public class CondenserBlockEntity extends MachineBlockEntity {
     /** The kinds of collectors around this condenser, and how many of each. */
     private Map<Item, Integer> feeders() {
         Map<Item, Integer> found = new HashMap<>();
-        for (CollectorBlockEntity collector : Nearby.find(level, worldPosition, CollectorBlockEntity.class)) {
+        for (CollectorBlockEntity collector : Nearby.collectors(level, worldPosition)) {
             found.merge(collector.getBlockState().getBlock().asItem(), 1, Integer::sum);
         }
         return found;

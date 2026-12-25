@@ -23,7 +23,11 @@ public final class TestServer {
 
     @SubscribeEvent
     public static void start(ServerStartedEvent event) {
-        if (event.getServer() instanceof GameTestServer) reach(event.getServer(), FAR, NEAR);
+        if (!(event.getServer() instanceof GameTestServer)) return;
+        reach(event.getServer(), FAR, NEAR);
+        // What happens by chance at night would get in the way.
+        change(event.getServer(), "by_itself_percent = 25\n", "by_itself_percent = 0\n");
+        change(event.getServer(), "nights_percent = 20\n", "nights_percent = 0\n");
     }
 
     /** How far collectors reach, from now on. */

@@ -16,6 +16,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
@@ -59,9 +61,13 @@ public class Quinta {
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ID);
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
     private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, ID);
+    private static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, ID);
     private static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
+    private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, ID);
+
+    static final RegistryObject<StructureType<HauntedPlace>> HAUNTED_PLACE = STRUCTURES.register("haunted_place", () -> () -> HauntedPlace.CODEC);
 
     /** Flies from a Light Collector to what it feeds. */
     public static final RegistryObject<SimpleParticleType> SPARK = PARTICLES.register("spark", () -> new SimpleParticleType(false));
@@ -83,6 +89,11 @@ public class Quinta {
     public static final RegistryObject<Item> STONE = ITEMS.register("shifting_stone",
             () -> new ShiftingStoneItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> DAGGER = ITEMS.register("ritual_dagger", () -> new RitualDaggerItem(new Item.Properties()));
+    // What the two who sleep in the coffins carry with them.
+    public static final RegistryObject<Item> SCYTHE = ITEMS.register("reapers_scythe",
+            () -> new ScytheItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> CHALICE = ITEMS.register("blood_chalice",
+            () -> new ChaliceItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
     public static final RegistryObject<Item> CHARM = ITEMS.register("mending_charm",
             () -> new MendingCharmItem(new Item.Properties().stacksTo(1)));
     public static final Map<Pouch, RegistryObject<Item>> POUCHES = new EnumMap<>(Pouch.class);
@@ -125,6 +136,20 @@ public class Quinta {
     public static final RegistryObject<Block> COLLECTOR_5 = collector("collector_5", 4);
     public static final List<RegistryObject<Block>> COLLECTORS =
             List.of(COLLECTOR, COLLECTOR_2, COLLECTOR_3, COLLECTOR_4, COLLECTOR_5);
+    public static final Map<Lens, RegistryObject<Item>> LENSES = new EnumMap<>(Lens.class);
+
+    static {
+        for (Lens lens : Lens.values()) {
+            if (lens != Lens.NONE) LENSES.put(lens, ITEMS.register(lens.itemName(), () -> new LensItem(lens, new Item.Properties().stacksTo(16))));
+        }
+    }
+
+    public static final RegistryObject<Block> VESSEL = block("quint_vessel", () -> new VesselBlock(
+            BlockBehaviour.Properties.copy(Blocks.GLASS).strength(1.5f, 6).sound(SoundType.GLASS).noOcclusion()
+                    .lightLevel(state -> state.getValue(VesselBlock.FILLED) * 2)));
+    public static final RegistryObject<Block> SOUL_COLLECTOR = block("soul_collector", () -> new SoulCollectorBlock(
+            BlockBehaviour.Properties.copy(Blocks.LANTERN).strength(3.5f).noOcclusion().pushReaction(PushReaction.BLOCK)
+                    .lightLevel(state -> state.getValue(SoulCollectorBlock.LIT) ? 7 : 0)));
 
     // These burn Quint.
     public static final RegistryObject<Block> SMELTER = block("alchemists_furnace",
@@ -164,6 +189,11 @@ public class Quinta {
             BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().noOcclusion()
                     .sound(SoundType.CALCITE).lightLevel(state -> state.getValue(MagicCircleBlock.LIT) ? 10 : 3).pushReaction(PushReaction.DESTROY)));
 
+    /** Nobody can carry this away, so there is no item for it. */
+    public static final RegistryObject<Block> COFFIN = BLOCKS.register("ancient_coffin", () -> new CoffinBlock(
+            BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_BRICKS).strength(5, 3_600_000).noOcclusion().noLootTable().randomTicks()
+                    .pushReaction(PushReaction.BLOCK)));
+
     // Games of chance, only for Quint.
     public static final RegistryObject<Block> ROULETTE = block("roulette_table", () -> new GameBlock.Table(game()));
     public static final RegistryObject<Block> SKELETON = block("one_armed_skeleton",
@@ -172,6 +202,10 @@ public class Quinta {
     public static final RegistryObject<BlockEntityType<CollectorBlockEntity>> COLLECTOR_ENTITY = BLOCK_ENTITIES.register(
             "collector", () -> BlockEntityType.Builder.of(CollectorBlockEntity::new,
                     COLLECTORS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+    public static final RegistryObject<BlockEntityType<VesselBlockEntity>> VESSEL_ENTITY = BLOCK_ENTITIES.register(
+            "quint_vessel", () -> BlockEntityType.Builder.of(VesselBlockEntity::new, VESSEL.get()).build(null));
+    public static final RegistryObject<BlockEntityType<SoulCollectorBlockEntity>> SOUL_COLLECTOR_ENTITY = BLOCK_ENTITIES.register(
+            "soul_collector", () -> BlockEntityType.Builder.of(SoulCollectorBlockEntity::new, SOUL_COLLECTOR.get()).build(null));
     public static final RegistryObject<BlockEntityType<CondenserBlockEntity>> CONDENSER_ENTITY = BLOCK_ENTITIES.register(
             "condenser", () -> BlockEntityType.Builder.of(CondenserBlockEntity::new, CONDENSER.get()).build(null));
     public static final RegistryObject<BlockEntityType<SmelterBlockEntity>> SMELTER_ENTITY = BLOCK_ENTITIES.register(
@@ -196,6 +230,19 @@ public class Quinta {
     public static final RegistryObject<EntityType<ServantEntity>> SERVANT = ENTITIES.register("servant_of_bone",
             () -> EntityType.Builder.of(ServantEntity::new, MobCategory.CREATURE).sized(0.6f, 1.99f).clientTrackingRange(10)
                     .build("quinta:servant_of_bone"));
+    public static final RegistryObject<EntityType<NightTraderEntity>> TRADER = ENTITIES.register("night_trader",
+            () -> EntityType.Builder.of(NightTraderEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).clientTrackingRange(10)
+                    .build("quinta:night_trader"));
+    public static final RegistryObject<EntityType<NosferatuEntity>> NOSFERATU = ENTITIES.register("nosferatu",
+            () -> EntityType.Builder.of(NosferatuEntity::new, MobCategory.MONSTER).sized(0.6f, 1.95f).clientTrackingRange(8)
+                    .build("quinta:nosferatu"));
+    public static final RegistryObject<EntityType<GravekeeperEntity>> GRAVEKEEPER = ENTITIES.register("gravekeeper",
+            () -> EntityType.Builder.of(GravekeeperEntity::new, MobCategory.MONSTER).sized(0.9f, 2.6f).clientTrackingRange(10).fireImmune()
+                    .build("quinta:gravekeeper"));
+    public static final RegistryObject<EntityType<CountessEntity>> COUNTESS = ENTITIES.register("blood_countess",
+            () -> EntityType.Builder.of(CountessEntity::new, MobCategory.MONSTER).sized(0.6f, 2).clientTrackingRange(10).fireImmune()
+                    .build("quinta:blood_countess"));
+    public static final RegistryObject<Enchantment> SOUL_REAPER = ENCHANTMENTS.register("soul_reaper", SoulReaper::new);
     public static final RegistryObject<MobEffect> VAMPIRE = EFFECTS.register("vampire", VampireEffect::new);
     public static final RegistryObject<MobEffect> EVIL_EYE = EFFECTS.register("evil_eye", EvilEyeEffect::new);
 
@@ -226,7 +273,12 @@ public class Quinta {
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.quinta"))
                 .icon(() -> TABLE.get().asItem().getDefaultInstance())
-                .displayItems((params, out) -> ITEMS.getEntries().forEach(i -> out.accept(i.get())))
+                .displayItems((params, out) -> {
+                    for (RegistryObject<Item> item : ITEMS.getEntries()) {
+                        out.accept(item.get());
+                        if (item == DAGGER) for (int level = 1; level <= 3; level++) out.accept(SoulReaper.book(level));
+                    }
+                })
                 .build());
     }
 
@@ -269,9 +321,11 @@ public class Quinta {
         BLOCK_ENTITIES.register(bus);
         ENTITIES.register(bus);
         EFFECTS.register(bus);
+        ENCHANTMENTS.register(bus);
         MENUS.register(bus);
         PARTICLES.register(bus);
         TABS.register(bus);
+        STRUCTURES.register(bus);
         Net.register();
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, Settings.SPEC);
     }

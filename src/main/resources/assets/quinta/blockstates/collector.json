@@ -1,7 +1,33 @@
 {
- "variants": {
-  "": {
-   "model": "quinta:block/collector"
+ "multipart": [
+  {
+   "apply": {
+    "model": "quinta:block/collector"
+   }
+  },
+  {
+   "when": {
+    "lens": "sun"
+   },
+   "apply": {
+    "model": "quinta:block/sun_lens_in_place"
+   }
+  },
+  {
+   "when": {
+    "lens": "moon"
+   },
+   "apply": {
+    "model": "quinta:block/moon_lens_in_place"
+   }
+  },
+  {
+   "when": {
+    "lens": "far"
+   },
+   "apply": {
+    "model": "quinta:block/far_lens_in_place"
+   }
   }
- }
+ ]
 }

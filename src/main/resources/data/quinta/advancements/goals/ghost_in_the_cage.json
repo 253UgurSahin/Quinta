@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/heart_of_darkness",
+  "display": {
+    "icon": {
+      "item": "quinta:soul_collector"
+    },
+    "title": {
+      "translate": "advancements.quinta.ghost_in_the_cage.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.ghost_in_the_cage.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "caught": {
+      "trigger": "quinta:catch_soul"
+    }
+  }
+}

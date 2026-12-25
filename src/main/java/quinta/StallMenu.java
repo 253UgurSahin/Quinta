@@ -6,21 +6,20 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.SlotItemHandler;
 
-/** A Market Stall. The owner fills it and sets the prices, everyone else can only buy. */
+/** A Market Stall. The owner fills it and sets the prices, everyone else can only buy. The Night Trader sells with it too. */
 public class StallMenu extends AbstractContainerMenu {
     public static final int GOODS = StallBlockEntity.SLOTS, COLUMNS = 4;
     public static final int GOODS_X = 36, GOODS_Y = 40, STEP_X = 48, STEP_Y = 31;
     private static final int INVENTORY_X = 35, INVENTORY_Y = 152;
     private static final int EARNED = GOODS * LongData.PARTS;
 
-    private final StallBlockEntity stall;
+    private final Shop stall;
     private final Player player;
     private final boolean mine;
     private final String ownerName;
@@ -35,11 +34,11 @@ public class StallMenu extends AbstractContainerMenu {
         this(id, inventory, null, mine, ownerName, new ItemStackHandler(GOODS), new SimpleContainerData(EARNED + LongData.PARTS));
     }
 
-    public StallMenu(int id, Inventory inventory, StallBlockEntity stall, boolean mine) {
+    public StallMenu(int id, Inventory inventory, Shop stall, boolean mine) {
         this(id, inventory, stall, mine, "", stall.goods(), null);
     }
 
-    private StallMenu(int id, Inventory inventory, StallBlockEntity stall, boolean mine, String ownerName, ItemStackHandler goods,
+    private StallMenu(int id, Inventory inventory, Shop stall, boolean mine, String ownerName, ItemStackHandler goods,
                       ContainerData received) {
         super(Quinta.STALL_MENU.get(), id);
         this.stall = stall;
@@ -89,6 +88,11 @@ public class StallMenu extends AbstractContainerMenu {
         return mine;
     }
 
+    /** Whether this is the Night Trader and not a stall. Only a stall has an owner with a name. */
+    public boolean isOnTheRoad() {
+        return !mine && ownerName.isEmpty();
+    }
+
     public String ownerName() {
         return ownerName;
     }
@@ -104,13 +108,13 @@ public class StallMenu extends AbstractContainerMenu {
 
     /** For the owner only. */
     public void setPrice(int slot, long price) {
-        if (mine && slot >= 0 && slot < GOODS) stall.setPrice(slot, price);
+        if (mine && slot >= 0 && slot < GOODS) ((StallBlockEntity) stall).setPrice(slot, price);
     }
 
     @Override
     public void broadcastChanges() {
-        if (mine && stall != null) {
-            long amount = stall.takeEarnings();
+        if (mine && stall instanceof StallBlockEntity own) {
+            long amount = own.takeEarnings();
             if (amount > 0) {
                 earned = Values.saturatedAdd(earned, amount);
                 Wallet.of(player).add(player, amount);
@@ -155,7 +159,6 @@ public class StallMenu extends AbstractContainerMenu {
     /** When the owner changes something, the customers have to look again before they buy. */
     @Override
     public boolean stillValid(Player player) {
-        return stall == null || !stall.isRemoved() && (mine || revision == stall.revision())
-                && stillValid(ContainerLevelAccess.create(stall.getLevel(), stall.getBlockPos()), player, Quinta.STALL.get());
+        return stall == null || (mine || revision == stall.revision()) && stall.isOpenTo(player);
     }
 }

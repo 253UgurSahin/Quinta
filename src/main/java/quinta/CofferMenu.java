@@ -1,5 +1,7 @@
 package quinta;
 
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -7,11 +9,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class CofferMenu extends AbstractContainerMenu {
     /** For clickMenuButton. */
-    public static final int TURN_KEY = 0;
+    public static final int TURN_KEY = 0, SORT = 1;
     private static final int MIDDLE_Y = 85, INVENTORY_Y = 152;
 
     private final Coffer kind;
@@ -88,9 +95,35 @@ public class CofferMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int button) {
+        if (button == SORT) {
+            sort(items);
+            player.playNotifySound(SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.BLOCKS, 0.8f, 1);
+            return true;
+        }
         if (button != TURN_KEY || !mine) return false;
         if (items instanceof CofferBlockEntity chest) chest.turnKey(player);
         return true;
+    }
+
+    /** Makes full stacks, and puts them in the order the game itself has, where things of one kind are together. */
+    private static void sort(Container items) {
+        List<ItemStack> sorted = new ArrayList<>();
+        for (int slot = 0; slot < items.getContainerSize(); slot++) {
+            ItemStack rest = items.getItem(slot).copy();
+            for (ItemStack stack : sorted) {
+                int moved = Math.min(rest.getCount(), stack.getMaxStackSize() - stack.getCount());
+                if (moved <= 0 || !ItemStack.isSameItemSameTags(stack, rest)) continue;
+                stack.grow(moved);
+                rest.shrink(moved);
+            }
+            if (!rest.isEmpty()) sorted.add(rest);
+        }
+        sorted.sort(Comparator.comparingInt((ItemStack stack) -> Item.getId(stack.getItem()))
+                .thenComparing(stack -> String.valueOf(stack.getTag())).thenComparingInt(stack -> -stack.getCount()));
+        for (int slot = 0; slot < items.getContainerSize(); slot++) {
+            ItemStack stack = slot < sorted.size() ? sorted.get(slot) : ItemStack.EMPTY;
+            if (!ItemStack.matches(stack, items.getItem(slot))) items.setItem(slot, stack);
+        }
     }
 
     @Override

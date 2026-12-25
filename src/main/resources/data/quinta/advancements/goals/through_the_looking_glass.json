@@ -1,0 +1,20 @@
+{
+  "parent": "quinta:goals/catch_the_sun",
+  "display": {
+    "icon": {
+      "item": "quinta:moon_lens"
+    },
+    "title": {
+      "translate": "advancements.quinta.through_the_looking_glass.title"
+    },
+    "description": {
+      "translate": "advancements.quinta.through_the_looking_glass.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "fitted": {
+      "trigger": "quinta:fit_lens"
+    }
+  }
+}

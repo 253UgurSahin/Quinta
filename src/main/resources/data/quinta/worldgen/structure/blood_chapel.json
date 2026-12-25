@@ -1,0 +1,10 @@
+{
+  "type": "quinta:haunted_place",
+  "biomes": "#quinta:has_structure/blood_chapel",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "quinta:blood_chapel",
+  "start_height": 0,
+  "steepest": 8
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "filled=0": {
+   "model": "quinta:block/quint_vessel_0"
+  },
+  "filled=1": {
+   "model": "quinta:block/quint_vessel_1"
+  },
+  "filled=2": {
+   "model": "quinta:block/quint_vessel_2"
+  },
+  "filled=3": {
+   "model": "quinta:block/quint_vessel_3"
+  },
+  "filled=4": {
+   "model": "quinta:block/quint_vessel_4"
+  }
+ }
+}

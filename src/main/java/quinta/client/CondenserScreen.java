@@ -61,7 +61,7 @@ public class CondenserScreen extends GrimoireScreen<CondenserMenu> {
                     Values.format(price))), CENTER_X, 33, INK);
         } else {
             drawCentered(g, gothic(Component.translatable("gui.quinta.choose_target")), CENTER_X, 33, INK);
-            drawCentered(g, gothic(Component.literal("?")), CENTER_X + 1, CondenserMenu.TARGET_Y + 5, DIM);
+            drawCentered(g, gothic(Component.literal("?")), CENTER_X + 1, CondenserMenu.TARGET_Y + 5, RED);
         }
     }
 

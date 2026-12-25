@@ -3,6 +3,7 @@ package quinta;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Iterator;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -39,7 +41,10 @@ final class Nearby {
 
     /** The block entities of this kind around a place, the nearest first. */
     static <T> List<T> find(Level level, BlockPos center, Class<T> kind) {
-        int range = Settings.collectorRange();
+        return find(level, center, kind, Settings.collectorRange());
+    }
+
+    static <T> List<T> find(Level level, BlockPos center, Class<T> kind, int range) {
         List<BlockEntity> found = new ArrayList<>();
         forChunks(level, center, range, chunk -> {
             for (BlockEntity block : chunk.getBlockEntities().values()) {
@@ -52,9 +57,46 @@ final class Nearby {
         return result;
     }
 
+    /** The collectors that reach this place. One with a Far Lens may be twice as far away. */
+    static List<CollectorBlockEntity> collectors(Level level, BlockPos center) {
+        List<CollectorBlockEntity> found = find(level, center, CollectorBlockEntity.class, Lens.FAR.range());
+        found.removeIf(collector -> !isNear(center, collector.getBlockPos(), collector.lens().range()));
+        return found;
+    }
+
+    /** What is left after sharing, and who got something. */
+    record Shared(long left, List<TakesQuint> fed) {
+        /** One of those that got something, another one every time. */
+        BlockPos to(int number) {
+            return ((BlockEntity) fed.get(Math.floorMod(number, fed.size()))).getBlockPos();
+        }
+    }
+
+    /** Everyone gets as much as the others. What one of them has no room for goes to the rest. */
+    static Shared share(long amount, List<TakesQuint> hungry) {
+        List<TakesQuint> fed = new ArrayList<>(), left = new ArrayList<>(hungry);
+        while (amount > 0 && !left.isEmpty()) {
+            long part = Math.max(1, amount / left.size());
+            for (Iterator<TakesQuint> all = left.iterator(); all.hasNext(); ) {
+                TakesQuint block = all.next();
+                long taken = block.accept(Math.min(part, amount));
+                amount -= taken;
+                if (taken == 0) all.remove();
+                else if (!fed.contains(block)) fed.add(block);
+            }
+        }
+        return new Shared(amount, fed);
+    }
+
+    /** Shows where the Quint goes. */
+    static void spark(Level level, BlockPos from, BlockPos to) {
+        if (!(level instanceof ServerLevel server)) return;
+        double x = to.getX() - from.getX(), y = to.getY() - from.getY() - 0.4, z = to.getZ() - from.getZ();
+        server.sendParticles(Quinta.SPARK.get(), from.getX() + 0.5, from.getY() + 1, from.getZ() + 0.5, 0, x, y, z, 1);
+    }
+
     /** How many of each of these blocks there are around a place. */
-    static int[] count(Level level, BlockPos center, List<Block> wanted) {
-        int range = Settings.collectorRange();
+    static int[] count(Level level, BlockPos center, List<Block> wanted, int range) {
         int[] counts = new int[wanted.size()];
         forChunks(level, center, range, chunk -> {
             for (int y = level.getSectionIndex(Math.max(level.getMinBuildHeight(), center.getY() - range));
@@ -78,14 +120,14 @@ final class Nearby {
 
     /** The collectors around a place that give their Quint to this player without being asked. */
     static List<CollectorBlockEntity> collectorsOf(Player player, BlockPos center) {
-        List<CollectorBlockEntity> collectors = find(player.level(), center, CollectorBlockEntity.class);
+        List<CollectorBlockEntity> collectors = collectors(player.level(), center);
         collectors.removeIf(collector -> !collector.belongsTo(player));
         return collectors;
     }
 
     /** For somebody who puts down a block that runs on Quint. */
     static void tellCollectors(Player player, BlockPos pos) {
-        int collectors = find(player.level(), pos, CollectorBlockEntity.class).size();
+        int collectors = collectors(player.level(), pos).size();
         player.displayClientMessage(Component.translatable(collectors > 0 ? "message.quinta.fed" : "message.quinta.not_fed",
                 Settings.collectorRange(), collectors), true);
     }

@@ -96,7 +96,7 @@ public class GoalTests {
         }
         Map<String, Advancement> goals = goals(h);
         check(goals.keySet().equals(written), "goals " + goals.keySet() + ", but words for " + written);
-        same(42, goals.size(), "goals");
+        same(50, goals.size(), "goals");
         Advancement root = goals.get("root");
         check(root.getId().equals(Guide.GOALS), "the book opens something else");
         check(Quinta.class.getResource("/assets/quinta/" + root.getDisplay().getBackground().getPath()) != null, "no background");
@@ -147,7 +147,7 @@ public class GoalTests {
             Feat.RITUAL.done(p, new ItemStack(ritual.offerings().get(0)), ++rituals);
             switch (ritual) {
                 case SERVANT -> reached(h, p, done, "skeleton_crew");
-                case VAMPIRE -> reached(h, p, done, "the_dark_arts");
+                case RETURN -> reached(h, p, done, "the_dark_arts");
                 case PACT -> reached(h, p, done, "cheating_death");
                 case BLOOD_MOON -> reached(h, p, done, "red_sky_at_night", "master_of_the_dark_arts");
                 default -> reached(h, p, done);
@@ -312,12 +312,45 @@ public class GoalTests {
         receive(p, Quinta.CIRCLE.get().asItem());
         reached(h, p, done, "dark_and_cozy");
 
+        // The night. A sword without the right book does not count, and neither does anybody else who dies.
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        sword.enchant(net.minecraft.world.item.enchantment.Enchantments.MOB_LOOTING, 3);
+        p.getInventory().add(sword.copy());
+        p.inventoryMenu.broadcastChanges();
+        reached(h, p, done);
+        sword.enchant(Quinta.SOUL_REAPER.get(), 1);
+        p.getInventory().add(sword);
+        p.inventoryMenu.broadcastChanges();
+        reached(h, p, done, "grim_reaper");
+        kill(h, p, Quinta.NOSFERATU.get());
+        reached(h, p, done);
+        kill(h, p, Quinta.GRAVEKEEPER.get());
+        reached(h, p, done, "rest_in_peace");
+        kill(h, p, Quinta.COUNTESS.get());
+        reached(h, p, done, "the_last_drop");
+        Feat.DEAL.done(p, new ItemStack(Items.ENDER_PEARL), 1);
+        reached(h, p, done, "midnight_market");
+        Feat.SURVIVE.done(p, ItemStack.EMPTY, 19);
+        reached(h, p, done);
+        Feat.SURVIVE.done(p, ItemStack.EMPTY, 20);
+        reached(h, p, done, "night_of_the_living");
+        Feat.FIT_LENS.done(p, new ItemStack(Quinta.LENSES.get(Lens.SUN).get()), 1);
+        reached(h, p, done, "through_the_looking_glass");
+        receive(p, Quinta.VESSEL.get().asItem());
+        reached(h, p, done, "for_a_rainy_day");
+        Feat.CATCH_SOUL.done(p, new ItemStack(Quinta.SOUL.get()), 1);
+        reached(h, p, done, "ghost_in_the_cage");
+
         // What is left takes a condenser or a fire: see the next tests.
         Set<String> rest = new TreeSet<>(goals(h).keySet());
         rest.removeAll(done);
         check(rest.equals(Set.of("out_of_thin_air", "hands_off", "diamonds_from_daylight", "the_great_work",
                 "playing_with_fire", "green_light")), "never reached: " + rest);
         h.succeed();
+    }
+
+    private static void kill(GameTestHelper h, ServerPlayer p, net.minecraft.world.entity.EntityType<?> who) {
+        CriteriaTriggers.PLAYER_KILLED_ENTITY.trigger(p, who.create(h.getLevel()), p.damageSources().playerAttack(p));
     }
 
     /** What a condenser does counts for everyone who is near when it happens. */

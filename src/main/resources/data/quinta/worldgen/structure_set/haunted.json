@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "quinta:forgotten_crypt",
+      "weight": 1
+    },
+    {
+      "structure": "quinta:blood_chapel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 10,
+    "salt": 253156
+  }
+}

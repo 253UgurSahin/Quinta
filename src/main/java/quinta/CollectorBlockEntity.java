@@ -3,7 +3,6 @@ package quinta;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -35,31 +34,28 @@ public class CollectorBlockEntity extends BlockEntity implements MenuProvider {
     void work(CollectorBlock block) {
         long before = stored;
         stored = Math.max(stored, Math.min(block.capacity(), stored + block.rate(level, worldPosition)));
-        if (stored > 0) share(Nearby.find(level, worldPosition, TakesQuint.class));
-        if (stored != before) setChanged();
-    }
-
-    /** Everyone gets as much as the others. What one of them has no room for goes to the rest. */
-    private void share(List<TakesQuint> hungry) {
-        List<TakesQuint> fed = new ArrayList<>();
-        while (stored > 0 && !hungry.isEmpty()) {
-            long part = Math.max(1, stored / hungry.size());
-            hungry.removeIf(block -> {
-                long taken = block.accept(Math.min(part, stored));
-                stored -= taken;
-                if (taken > 0 && !fed.contains(block)) fed.add(block);
-                return taken == 0;
-            });
+        if (stored > 0) {
+            List<TakesQuint> hungry = Nearby.find(level, worldPosition, TakesQuint.class, lens().range());
+            List<TakesQuint> vessels = new ArrayList<>(hungry);
+            vessels.removeIf(taker -> !(taker instanceof VesselBlockEntity));
+            hungry.removeAll(vessels);
+            // A vessel only gets what the others leave.
+            Nearby.Shared shared = Nearby.share(stored, hungry), rest = Nearby.share(shared.left(), vessels);
+            stored = rest.left();
+            List<TakesQuint> fed = new ArrayList<>(shared.fed());
+            fed.addAll(rest.fed());
+            if (!fed.isEmpty()) Nearby.spark(level, worldPosition, new Nearby.Shared(stored, fed).to(sparks++));
         }
-        if (!fed.isEmpty()) sparkTo(((BlockEntity) fed.get(sparks++ % fed.size())).getBlockPos());
+        if (stored != before) setChanged();
     }
 
     /** Shows where the Quint goes. */
     void sparkTo(BlockPos place) {
-        if (!(level instanceof ServerLevel server)) return;
-        double x = place.getX() - worldPosition.getX(), y = place.getY() - worldPosition.getY() - 0.4, z = place.getZ() - worldPosition.getZ();
-        server.sendParticles(Quinta.SPARK.get(), worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5,
-                0, x, y, z, 1);
+        Nearby.spark(level, worldPosition, place);
+    }
+
+    Lens lens() {
+        return getBlockState().getValue(CollectorBlock.LENS);
     }
 
     public long stored() {
