@@ -18,7 +18,7 @@
       "conditions": {
         "item": {
           "items": [
-            "minecraft:red_dye"
+            "quinta:dark_core"
           ]
         }
       }

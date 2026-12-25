@@ -37,14 +37,14 @@ import java.util.function.Supplier;
  * and candles that burn around the circle. The order here is the order in the menu.
  */
 public enum Ritual {
-    DARK_CORE(5, 3_000, 2, 3, Quinta.CORE, () -> Items.OBSIDIAN, () -> Items.BONE, () -> Items.ROTTEN_FLESH, () -> Items.SPIDER_EYE) {
+    DARK_CORE(10, 10_000, 3, 4, Quinta.CORE, () -> Items.OBSIDIAN, () -> Items.BONE, () -> Items.ROTTEN_FLESH, () -> Items.SPIDER_EYE) {
         @Override
         void perform(ServerLevel level, BlockPos pos, ServerPlayer player, List<ItemStack> offerings) {
             hang(level, pos, new ItemStack(Quinta.DARK_CORE.get()));
         }
     },
     /** A book for an anvil, with the first level of what the Ritual Dagger can do. */
-    SOUL_REAPER(10, 5_000, 3, 4, () -> Items.BOOK, () -> Items.IRON_HOE, () -> Items.AMETHYST_SHARD, () -> Items.BONE, () -> Items.LAPIS_LAZULI) {
+    SOUL_REAPER(15, 10_000, 3, 5, () -> Items.BOOK, () -> Items.IRON_HOE, () -> Items.AMETHYST_SHARD, () -> Items.BONE, () -> Items.LAPIS_LAZULI) {
         @Override
         void perform(ServerLevel level, BlockPos pos, ServerPlayer player, List<ItemStack> offerings) {
             hang(level, pos, SoulReaper.book(1));
@@ -147,7 +147,7 @@ public enum Ritual {
             }
         }
     },
-    BLOOD_MOON(5, 10_000, 5, 8, () -> Items.RED_DYE, () -> Items.BONE, () -> Items.SPIDER_EYE, () -> Items.ROTTEN_FLESH, () -> Items.GUNPOWDER) {
+    BLOOD_MOON(30, 40_000, 7, 8, Quinta.DARK_CORE, () -> Items.GOLDEN_APPLE, () -> Items.ENDER_PEARL, () -> Items.BONE_BLOCK, () -> Items.SPIDER_EYE) {
         @Override
         Problem problem(ServerLevel level, Player player) {
             return !Skies.hasSun(level) ? Problem.NO_SKY : Skies.of(level).isCalled(level) ? Problem.MOON_ALREADY : Problem.NONE;

@@ -143,7 +143,7 @@ public class QuintaTests {
                 Items.FEATHER, Items.INK_SAC, Items.GOLD_INGOT, Items.CHAIN, Items.SUNFLOWER, Items.GLASS, Items.LIGHTNING_ROD, Items.LILY_PAD,
                 Items.KELP, Items.RED_DYE, Items.GUNPOWDER, Items.BOOK, Items.IRON_HOE, Items.AMETHYST_SHARD, Items.LAPIS_LAZULI, Items.COMPASS);
         for (Ritual ritual : Ritual.values()) for (Item item : ritual.offerings()) {
-            check(offered.contains(item) || item == Quinta.CORE.get(), ritual + " takes " + item);
+            check(offered.contains(item) || item == Quinta.CORE.get() || item == Quinta.DARK_CORE.get(), ritual + " takes " + item);
         }
         var server = h.getLevel().getServer();
         var ours = Values.formulas(server.getRecipeManager(), server.registryAccess()).stream()

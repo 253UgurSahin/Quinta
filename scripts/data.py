@@ -25,7 +25,7 @@ CORE,INGOT,DARK,SOUL=Q+'quint_core',Q+'quintium_ingot',Q+'dark_core',Q+'soul'
 # the guide: cheap, and in the recipe book from the first moment, like the crafting table
 w('data/quinta/recipes/book_of_quint',{'type':'minecraft:crafting_shapeless','category':'misc','ingredients':[{'item':MC+i} for i in ('book','copper_ingot','lapis_lazuli')],'result':{'item':Q+'book_of_quint'}})
 w('data/quinta/advancements/recipes/book_of_quint',{'parent':'minecraft:recipes/root','criteria':{'unlock_right_away':{'trigger':'minecraft:tick'},'has_recipe':{'trigger':'minecraft:recipe_unlocked','conditions':{'recipe':Q+'book_of_quint'}}},'requirements':[['unlock_right_away','has_recipe']],'rewards':{'recipes':[Q+'book_of_quint']}})
-shaped('quint_core',['RQR','QDQ','RQR'],INGOT,R=MC+'redstone',Q=INGOT,D=MC+'diamond'); FILES['data/quinta/recipes/quint_core']['result']['count']=2
+shaped('quint_core',['RQR','QDQ','RQR'],INGOT,R=MC+'redstone',Q=INGOT,D=MC+'diamond')
 shaped('shifting_stone',['SSQ','SKD','QDD'],CORE,S=MC+'stone',Q=INGOT,K=CORE,D=MC+'deepslate')
 for metal in ('copper','iron','golden','diamond','emerald'):
     shaped(f'{metal}_pouch',['SBS','LKL','LBL'],CORE,S=MC+'string',B=f"{MC}{metal.replace('golden','gold')}_block",L=MC+'leather',K=CORE)
@@ -38,8 +38,8 @@ shaped('condenser',['IHI','SDS','ICI'],DARK,I=MC+'iron_ingot',H=MC+'hopper',S=MC
 shaped('collector',['GGG','CDC','CFC'],DARK,G=MC+'glass',C=MC+'copper_ingot',D=DARK,F=MC+'furnace')
 for level,metal in ((2,'iron'),(3,'gold'),(4,'diamond'),(5,'emerald')):
     before=Q+('collector' if level==2 else f'collector_{level-1}')
-    loose=metal if level>3 else metal+'_ingot'
-    shaped(f'collector_{level}',['MDM','KLK','MBM'] if level<4 else ['MBM','DLD','MKM'],before,M=MC+loose,B=f'{MC}{metal}_block',D=DARK,K=CORE,L=before)
+    top,sides,under={2:'DKK',3:'DKD',4:'DDK',5:'DDD'}[level]        # one Dark Core more for every level
+    shaped(f'collector_{level}',[f'B{top}B',f'{sides}L{sides}',f'B{under}B'],before,B=f'{MC}{metal}_block',D=DARK,L=before,**({'K':CORE} if level<5 else {}))
 # Quintium: the fifth essence, out of five vanilla ores
 w('data/quinta/recipes/quintium_ingot',{'type':'minecraft:crafting_shapeless','category':'misc','ingredients':[{'item':MC+i} for i in ('copper_ingot','iron_ingot','gold_ingot','redstone','lapis_lazuli')],'result':{'item':INGOT,'count':2}}); unlock('quintium_ingot',MC+'gold_ingot')
 shaped('quintium_block',['QQQ','QQQ','QQQ'],INGOT,'building',Q=INGOT)
@@ -181,7 +181,7 @@ goal('skeleton_crew','heart_of_darkness',MC+'skeleton_skull','Skeleton Crew','Le
 goal('cheating_death','skeleton_crew',MC+'totem_of_undying','Cheating Death','Make a Pact with Death','goal',signed=feat('ritual',MC+'paper'))
 goal('the_dark_arts','heart_of_darkness',Q+'magic_circle','The Dark Arts','Do five different rituals','goal',rituals=feat('ritual',at_least=5))
 goal('master_of_the_dark_arts','the_dark_arts',MC+'wither_skeleton_skull','Master of the Dark Arts','Do all twelve rituals','challenge',rituals=feat('ritual',at_least=12))
-goal('red_sky_at_night','the_dark_arts',MC+'red_dye','Red Sky at Night','Call a Blood Moon, and get two Souls from every monster','goal',called=feat('ritual',MC+'red_dye'))
+goal('red_sky_at_night','the_dark_arts',MC+'red_dye','Red Sky at Night','Call a Blood Moon, and get two Souls from every monster','goal',called=feat('ritual',DARK))
 goal('night_of_the_living','red_sky_at_night',MC+'clock','Night of the Living','Kill 20 monsters under a Blood Moon and live until the morning','challenge',survived=feat('survive',at_least=20))
 goal('grim_reaper','soul_collector',MC+'enchanted_book','Grim Reaper','Put Soul Reaper on a weapon of your own','goal',
     weapon={'trigger':'minecraft:inventory_changed','conditions':{'items':[{'enchantments':[{'enchantment':Q+'soul_reaper','levels':{'min':1}}]}]}})

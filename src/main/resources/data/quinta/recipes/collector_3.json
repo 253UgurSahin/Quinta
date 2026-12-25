@@ -2,25 +2,22 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "MDM",
+    "BDB",
     "KLK",
-    "MBM"
+    "BDB"
   ],
   "key": {
-    "M": {
-      "item": "minecraft:gold_ingot"
-    },
     "B": {
       "item": "minecraft:gold_block"
     },
     "D": {
       "item": "quinta:dark_core"
     },
-    "K": {
-      "item": "quinta:quint_core"
-    },
     "L": {
       "item": "quinta:collector_2"
+    },
+    "K": {
+      "item": "quinta:quint_core"
     }
   },
   "result": {

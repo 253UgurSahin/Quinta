@@ -2,25 +2,22 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "MDM",
+    "BDB",
     "KLK",
-    "MBM"
+    "BKB"
   ],
   "key": {
-    "M": {
-      "item": "minecraft:iron_ingot"
-    },
     "B": {
       "item": "minecraft:iron_block"
     },
     "D": {
       "item": "quinta:dark_core"
     },
-    "K": {
-      "item": "quinta:quint_core"
-    },
     "L": {
       "item": "quinta:collector"
+    },
+    "K": {
+      "item": "quinta:quint_core"
     }
   },
   "result": {
